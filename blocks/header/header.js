@@ -30,7 +30,8 @@ function mergeSplitLinks(root) {
     return n;
   };
   root.querySelectorAll('a[href]').forEach((a) => {
-    if (!a.isConnected) return;
+    // skip links already merged away (root is detached, so isConnected can't be used)
+    if (!root.contains(a)) return;
     const first = piece(a);
     const pieces = [first];
     let next = linkOf(nextNonBlank(first));
