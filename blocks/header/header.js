@@ -328,6 +328,19 @@ function decorateBadgeLinks(list) {
 }
 
 /**
+ * Opens links to other hosts in a new tab; links to pages on this site stay in the same tab.
+ * @param {HTMLElement} root
+ */
+function decorateLinkTargets(root) {
+  root.querySelectorAll('a[href]').forEach((a) => {
+    if (a.host !== window.location.host) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+  });
+}
+
+/**
  * Converts CTA paragraphs (em = secondary, strong = primary) into buttons.
  * @param {HTMLElement} section
  */
@@ -585,6 +598,7 @@ export default async function decorate(block) {
   const overlay = el('div', 'nav-overlay');
   overlay.setAttribute('aria-hidden', 'true');
   navWrapper.append(nav, overlay);
+  decorateLinkTargets(nav);
   block.append(navWrapper);
 
   // click-to-toggle dropdowns; opening one closes the others

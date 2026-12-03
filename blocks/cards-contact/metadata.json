@@ -1,0 +1,31 @@
+{
+  "variantName": "cards-contact",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Contact channels row (phone, mobile, branch) with icons and opening hours",
+    "description": "Centered bold H2 'Contacto' + underline bar. 3 white shadowed cards in a row: icon (icomoon font: telefono-3, smartphone-4, Pin-1) in a circle overlapping the top edge, grey label, bold blue value link (tel: / maps), small grey opening hours, short blue bar at bottom. Three centered white cards (shadow 0 4px 12px rgb(42 52 61/10%), radius 16px) with a small blue icon (26px, /icons/telefono|smartphone|pin.svg) at top, gray label, bold navy value (link tel:/maps), small gray opening hours lines, and a short 40px blue bar at the bottom. Row on desktop, stacked on mobile."
+  },
+  "contentPattern": {
+    "structure": "One row per card. Cell 1: :icon-name: (telefono, smartphone, pin) or an icon image. Cell 2: label paragraph, link-only value paragraph (tel:/maps link), then hours paragraph(s) (use <br> for multiple lines)",
+    "description": "3 contact cards: icon, label (Atención banca telefónica / Desde tu celular / Puntos de atención), linked value (800 210 023 / +56 2 2637 3780 / Helvecia 275, Las Condes), opening hours",
+    "blockContent": {
+      "baseBlock": "cards",
+      "source": "blocks/cards-icon/README.md + get_block_details /block-collection/cards",
+      "rows": "one row per card (3)",
+      "cells": [
+        "cell 1: icon (:phone: / :smartphone: / :pin: or icon image)",
+        "cell 2: label paragraph (or H3), linked value paragraph (tel:/maps link, bold), hours paragraph(s)"
+      ],
+      "sourceSelector": "#bch-seguros-home-23-10 > section.container > div.container.mx-auto.mb-\\[100px\\]:nth-of-type(3) div.grid"
+    }
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Contact channels row (phone, mobile, branch) with icons and opening hours.",
+  "reuseGuidance": "Use cards-icon for icon cards with a title, description and link.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas/seguros",
+  "sectionMetadata": {
+    "style": "centered"
+  }
+}

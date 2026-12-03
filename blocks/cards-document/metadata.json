@@ -1,0 +1,31 @@
+{
+  "variantName": "cards-document",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Lists of downloadable regulations, policies or PDFs",
+    "description": "Centered H2 'Nuestras Normativas' (bold 'Normativas') + bar. 3x2 grid of white bordered/shadowed horizontal link cards: large blue PDF icon (60px, icos-pdf-2) left, bold blue 3-4 line title, grey download icon (icos-Download-Bottom) right. Whole card is a link to a PDF. Below lg the source renders a duplicate slider (div.lg:hidden) - ignore it. Grid of document link cards (3 cols desktop, 2 tablet, 1 mobile): white card, 1px light border, radius 16px, padding ~24px, left: big blue PDF icon (/icons/pdf.svg, 60px), middle: bold navy title linking to the PDF, right: gray download icon (/icons/download.svg) added by JS. Whole card clickable; hover shadow."
+  },
+  "contentPattern": {
+    "structure": "One row per document. Cell 1: :pdf: icon (optional, defaults to the pdf icon). Cell 2: one link paragraph with the document title linked to the file. The block adds the download icon and makes the whole card the link",
+    "description": "6 PDF document link cards (pdf icon + title + download icon), each linking to an assets.bancochile.cl PDF",
+    "blockContent": {
+      "baseBlock": "cards",
+      "source": "get_block_details /block-collection/cards",
+      "rows": "one row per document (6)",
+      "cells": [
+        "cell 1: PDF icon (:pdf: icon or icon image)",
+        "cell 2: one link paragraph - document title linked to the PDF (block code adds the download icon and makes the whole card clickable)"
+      ],
+      "sourceSelector": "#bch-seguros-home-23-10 > section.container > div.container.mx-auto:nth-of-type(4) div.lg\\:grid"
+    }
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Lists of downloadable regulations, policies or PDFs.",
+  "reuseGuidance": "Use cards-icon when documents need a description and a separate call-to-action.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas/seguros",
+  "sectionMetadata": {
+    "style": "centered"
+  }
+}

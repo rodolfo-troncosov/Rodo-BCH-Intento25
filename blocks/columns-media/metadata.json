@@ -1,0 +1,31 @@
+{
+  "variantName": "columns-media",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Single image + text promo / help callout with an outline CTA",
+    "description": "Very faint diagonal gradient background linear-gradient(203deg, rgba(236,245,255,.4) 39%, transparent 79%). Fixed two-column layout: left a photo (couple with laptop, with a light-blue decorative shape baked into the PNG), right H3 two lines (light 'Necesitas ayuda con la' / bold 'denuncia de un siniestro?'), blue underline bar, grey paragraph with bold run, outline pill button 'CONOCE LOS PROCEDIMIENTOS'. 110px gap. Two columns: rounded image (radius ~16px) left with a light-blue offset backdrop shape, text right: H3 with a light first line and bold second line (dark navy), paragraph gray with bold run, outline pill CTA (project <em><a> = secondary outline button). Stacks on mobile (image first)."
+  },
+  "contentPattern": {
+    "structure": "One row (more rows allowed). Cell 1: image. Cell 2: H3 (light first line, <br>, bold second line), paragraph(s) with bold runs, link paragraph (<em><a> for the outline button)",
+    "description": "Image beside heading + text + outline CTA 'CONOCE LOS PROCEDIMIENTOS' (-> /personas/centro-de-ayuda/detalle/que-hacer-en-caso-de-siniestro)",
+    "blockContent": {
+      "baseBlock": "columns",
+      "source": "get_block_details /block-collection/columns",
+      "rows": "1 row",
+      "cells": [
+        "cell 1: image",
+        "cell 2: H3 (light first line + bold second), paragraph with bold run, link paragraph (outline button, e.g. <em><a></a></em> or project button convention)"
+      ],
+      "sourceSelector": "#bch-seguros-home-23-10 > section.container > div.bg-section .flex.lg\\:flex-row"
+    }
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Single image + text promo / help callout with an outline CTA.",
+  "reuseGuidance": "Use columns for generic multi-column layouts without the gradient/image styling.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas/seguros",
+  "sectionMetadata": {
+    "style": "light-blue-gradient"
+  }
+}

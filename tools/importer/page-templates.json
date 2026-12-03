@@ -64,7 +64,6 @@
           ]
         }
       ],
-      "urlPattern": "/*",
       "sections": [
         {
           "id": "section-1",
@@ -197,7 +196,163 @@
             "#canalesdigitales > div.text-center p"
           ]
         }
+      ],
+      "urlPattern": "/*"
+    },
+    {
+      "name": "seguros",
+      "urls": [
+        "https://sitiospublicos.bancochile.cl/personas/seguros"
+      ],
+      "representativeUrl": "https://sitiospublicos.bancochile.cl/personas/seguros",
+      "description": "Seguros product landing page",
+      "blocks": [
+        {
+          "name": "carousel-hero-split",
+          "instances": [
+            "#bch-seguros-home-23-10 > div.container.mx-auto #slider"
+          ]
+        },
+        {
+          "name": "tabs-vertical",
+          "instances": [
+            "#catalogoSeguros div.flex.flex-col.gap-\\[48px\\] > div.flex.flex-col.gap-5"
+          ]
+        },
+        {
+          "name": "tabs-steps",
+          "instances": [
+            "section.bg-brand-background > div.container.mx-auto.mb-7 > div.flex.justify-center.gap-7"
+          ]
+        },
+        {
+          "name": "columns-media",
+          "instances": [
+            "div.bg-section > div.container.mx-auto > div.flex"
+          ]
+        },
+        {
+          "name": "cards-contact",
+          "instances": [
+            "#bch-seguros-home-23-10 > section.container div.grid.md\\:grid-cols-3"
+          ]
+        },
+        {
+          "name": "cards-document",
+          "instances": [
+            "#bch-seguros-home-23-10 > section.container div.lg\\:grid.grid-cols-3"
+          ]
+        }
+      ],
+      "urlPattern": "/personas/*",
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "Hero promotional carousel",
+          "selector": [
+            "#bch-seguros-home-23-10 > div.container.mx-auto"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-hero-split"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-2",
+          "name": "Insurance catalog",
+          "selector": [
+            "#catalogoSeguros"
+          ],
+          "style": "centered",
+          "blocks": [
+            "tabs-vertical"
+          ],
+          "defaultContent": [
+            "#seguros-section h2"
+          ]
+        },
+        {
+          "id": "section-3",
+          "name": "Contracting steps",
+          "selector": [
+            "#bch-seguros-home-23-10 > section.bg-brand-background",
+            "section.bg-brand-background"
+          ],
+          "style": "light-blue-full, centered",
+          "blocks": [
+            "tabs-steps"
+          ],
+          "defaultContent": [
+            "section.bg-brand-background h2"
+          ]
+        },
+        {
+          "id": "section-4",
+          "name": "Claims help",
+          "selector": [
+            "#bch-seguros-home-23-10 > section.container > div.bg-section",
+            "div.bg-section"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-5",
+          "name": "FAQ call to action",
+          "selector": [
+            "#bch-seguros-home-23-10 > section.container > div.container.mx-auto.mb-\\[100px\\]:nth-of-type(2)"
+          ],
+          "style": "centered",
+          "blocks": [],
+          "defaultContent": [
+            "#bch-seguros-home-23-10 > section.container > div.container.mx-auto:nth-of-type(2) h2",
+            "#bch-seguros-home-23-10 > section.container > div.container.mx-auto:nth-of-type(2) p",
+            "#ppp_landing-link-preguntas-frecuentes"
+          ]
+        },
+        {
+          "id": "section-6",
+          "name": "Contact",
+          "selector": [
+            "#bch-seguros-home-23-10 > section.container > div.container.mx-auto.mb-\\[100px\\]:nth-of-type(3)"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-contact"
+          ],
+          "defaultContent": [
+            "#bch-seguros-home-23-10 > section.container > div.container.mx-auto:nth-of-type(3) h2"
+          ]
+        },
+        {
+          "id": "section-7",
+          "name": "Regulatory documents",
+          "selector": [
+            "#bch-seguros-home-23-10 > section.container > div.container.mx-auto:nth-of-type(4)"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-document"
+          ],
+          "defaultContent": [
+            "#bch-seguros-home-23-10 > section.container > div.container.mx-auto:nth-of-type(4) h2"
+          ]
+        }
       ]
+    },
+    {
+      "name": "la-liga",
+      "urls": [
+        "https://sitiospublicos.bancochile.cl/personas/la-liga"
+      ],
+      "representativeUrl": "https://sitiospublicos.bancochile.cl/personas/la-liga",
+      "description": "LALIGA campaign landing page with registration form",
+      "blocks": [],
+      "urlPattern": "/personas/la-liga"
     }
   ],
   "metadata": {

@@ -1,0 +1,257 @@
+/* tabs-steps: centered icon tabs with progress underline; each panel is a row
+   of step tiles joined by dotted connectors, last tile highlighted navy.
+   Prev/next arrows and dash indicators cycle the tabs.
+   Measured from https://sitiospublicos.bancochile.cl/personas/seguros (bg-brand-background section). */
+
+.tabs-steps {
+  --tabs-steps-duration: 8000ms;
+
+  position: relative;
+  text-align: center;
+}
+
+/* tabs */
+.tabs-steps .tabs-steps-list {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.tabs-steps .tabs-steps-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 4px 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--brand-gray-dark);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.tabs-steps .tabs-steps-tab[aria-selected='true'] {
+  color: var(--brand-primary);
+}
+
+.tabs-steps .tabs-steps-tab:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.tabs-steps .tabs-steps-tab-icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  background-color: currentcolor;
+  mask: var(--tabs-steps-icon) center / contain no-repeat;
+}
+
+.tabs-steps .tabs-steps-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--brand-primary);
+}
+
+.tabs-steps .tabs-steps-tab[aria-selected='true'] .tabs-steps-progress {
+  width: 100%;
+}
+
+.tabs-steps .tabs-steps-tab[aria-selected='true'].is-running .tabs-steps-progress {
+  animation: tabs-steps-progress var(--tabs-steps-duration) linear forwards;
+}
+
+@keyframes tabs-steps-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* stage: arrows + panels */
+.tabs-steps .tabs-steps-stage {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tabs-steps .tabs-steps-panels {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tabs-steps .tabs-steps-panel[hidden] {
+  display: none;
+}
+
+.tabs-steps .tabs-steps-panel:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 4px;
+}
+
+.tabs-steps .tabs-steps-arrow {
+  display: none;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--brand-primary);
+  border-radius: 50%;
+  background-color: var(--background-color);
+  color: var(--brand-primary);
+  cursor: pointer;
+}
+
+.tabs-steps .tabs-steps-arrow::before {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  background-color: currentcolor;
+  mask: url('/icons/arrow-right.svg') center / contain no-repeat;
+}
+
+.tabs-steps .tabs-steps-prev::before {
+  transform: rotate(180deg);
+}
+
+.tabs-steps .tabs-steps-arrow:hover,
+.tabs-steps .tabs-steps-arrow:focus-visible {
+  background-color: var(--brand-primary);
+  color: #fff;
+}
+
+/* steps */
+.tabs-steps .tabs-steps-steps {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 8px 4px 16px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.tabs-steps .tabs-steps-steps::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs-steps .tabs-steps-step {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+}
+
+.tabs-steps .tabs-steps-tile {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 190px;
+  height: 160px;
+  padding: 20px 12px;
+  border-radius: 12px;
+  background-color: var(--background-color);
+  box-shadow: 0 4px 12px rgb(42 52 61 / 10%);
+  color: var(--brand-blue-dark);
+}
+
+.tabs-steps .is-final .tabs-steps-tile {
+  background-color: var(--brand-blue-dark);
+  color: #fff;
+}
+
+.tabs-steps .tabs-steps-step-icon {
+  width: 24px;
+  height: 24px;
+  background-color: var(--brand-primary);
+  mask: var(--tabs-steps-icon) center / contain no-repeat;
+}
+
+.tabs-steps .is-final .tabs-steps-step-icon {
+  background-color: #fff;
+}
+
+.tabs-steps .tabs-steps-step-image img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.tabs-steps .tabs-steps-step-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.tabs-steps .tabs-steps-step-text strong {
+  font-weight: 700;
+}
+
+/* indicators */
+.tabs-steps .tabs-steps-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.tabs-steps .tabs-steps-indicator {
+  width: 20px;
+  height: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background-color: #c7d6ff;
+  cursor: pointer;
+}
+
+.tabs-steps .tabs-steps-indicator.active {
+  background-color: var(--brand-primary);
+}
+
+@media (width >= 1024px) {
+  .tabs-steps .tabs-steps-arrow {
+    display: block;
+  }
+
+  .tabs-steps .tabs-steps-steps {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 12px;
+    overflow: visible;
+  }
+
+  /* dotted connector between tiles */
+  .tabs-steps .tabs-steps-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(50% + 95px + 8px);
+    right: calc(-50% + 95px + 8px - 12px);
+    border-top: 3px dotted #c7d6ff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs-steps .tabs-steps-tab[aria-selected='true'].is-running .tabs-steps-progress {
+    animation: none;
+  }
+}

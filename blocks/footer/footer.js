@@ -192,20 +192,13 @@ function renderLegal(section) {
 }
 
 /**
- * Opens links to other domains in a new tab (described by the optional new-tab note).
- * Links to the current host or to the site's primary host (the host most footer
- * links point to) stay in the same tab.
+ * Opens links to other hosts in a new tab (described by the optional new-tab note).
+ * Links to pages on this site stay in the same tab.
  * @param {HTMLElement} root
  */
 function decorateLinkTargets(root, noteId) {
-  const links = [...root.querySelectorAll('a[href]')];
-  const counts = {};
-  links.forEach((a) => {
-    if (a.host !== window.location.host) counts[a.host] = (counts[a.host] || 0) + 1;
-  });
-  const primaryHost = Object.keys(counts).sort((x, y) => counts[y] - counts[x])[0];
-  links.forEach((a) => {
-    if (a.host !== window.location.host && a.host !== primaryHost) {
+  root.querySelectorAll('a[href]').forEach((a) => {
+    if (a.host !== window.location.host) {
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       if (noteId) a.setAttribute('aria-describedby', noteId);

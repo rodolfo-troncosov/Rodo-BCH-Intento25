@@ -1,0 +1,270 @@
+/* carousel-hero-split: text left / rounded image right slides, optional
+   full-width skewed banner under a slide, dash indicators below.
+   Measured from https://sitiospublicos.bancochile.cl/personas/seguros (#slider). */
+
+.carousel-hero-split {
+  position: relative;
+}
+
+.carousel-hero-split .carousel-hero-split-slides {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* all slides share one grid cell so the block keeps the tallest slide height */
+.carousel-hero-split .carousel-hero-split-slide {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.carousel-hero-split .carousel-hero-split-slide.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.carousel-hero-split .carousel-hero-split-main {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+}
+
+.carousel-hero-split .carousel-hero-split-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+.carousel-hero-split .carousel-hero-split-content h1,
+.carousel-hero-split .carousel-hero-split-content h2 {
+  margin: 0;
+  color: var(--brand-blue-dark);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+}
+
+.carousel-hero-split .carousel-hero-split-content h1::after,
+.carousel-hero-split .carousel-hero-split-content h2::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 4px;
+  margin: 12px auto 4px;
+  border-radius: 999px;
+  background-color: var(--brand-primary);
+}
+
+.carousel-hero-split .carousel-hero-split-content p {
+  margin: 12px 0 0;
+  color: var(--brand-gray);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.carousel-hero-split .carousel-hero-split-content p strong {
+  color: var(--brand-gray-dark);
+}
+
+.carousel-hero-split .carousel-hero-split-content p.carousel-hero-split-cta {
+  margin-top: 20px;
+}
+
+.carousel-hero-split .carousel-hero-split-cta a:not(.button) {
+  color: var(--brand-primary);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.carousel-hero-split .carousel-hero-split-image {
+  width: 100%;
+  line-height: 0;
+}
+
+.carousel-hero-split .carousel-hero-split-image img {
+  display: block;
+  width: 100%;
+  max-height: 400px;
+  height: auto;
+  margin-left: auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+/* banner: skewed dark-blue bar under the slide */
+.carousel-hero-split .carousel-hero-split-banner {
+  margin: 8px 0 4px;
+  padding: 12px 20px;
+  background: linear-gradient(90deg, #011083 0%, var(--brand-blue-dark) 100%);
+  transform: skewX(-12deg);
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.carousel-hero-split .carousel-hero-split-banner:hover {
+  box-shadow: 0 4px 10px rgb(0 34 253 / 60%);
+  transform: skewX(-12deg) translateY(-4px);
+}
+
+.carousel-hero-split .carousel-hero-split-banner-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transform: skewX(12deg);
+}
+
+.carousel-hero-split .carousel-hero-split-banner-text > * {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.carousel-hero-split .carousel-hero-split-banner-icon {
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.carousel-hero-split .carousel-hero-split-banner-icon img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  transition: transform 0.6s;
+}
+
+.carousel-hero-split .carousel-hero-split-banner:hover .carousel-hero-split-banner-icon img {
+  transform: rotate(360deg);
+}
+
+.carousel-hero-split .carousel-hero-split-banner-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.carousel-hero-split .carousel-hero-split-banner a.carousel-hero-split-banner-cta {
+  display: inline-block;
+  margin: 0;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-primary-light), var(--brand-primary));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.carousel-hero-split .carousel-hero-split-banner a.carousel-hero-split-banner-cta:hover,
+.carousel-hero-split .carousel-hero-split-banner a.carousel-hero-split-banner-cta:focus-visible {
+  box-shadow: 0 4px 8px rgb(0 0 0 / 20%);
+  color: #fff;
+}
+
+/* dash indicators */
+.carousel-hero-split .carousel-hero-split-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.carousel-hero-split .carousel-hero-split-indicator {
+  width: 20px;
+  height: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background-color: #c7d6ff;
+  cursor: pointer;
+}
+
+.carousel-hero-split .carousel-hero-split-indicator.active {
+  background-color: var(--brand-primary);
+}
+
+.carousel-hero-split .carousel-hero-split-indicator:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+@media (width >= 768px) {
+  .carousel-hero-split .carousel-hero-split-main {
+    gap: 24px;
+    padding: 56px 0;
+  }
+
+  .carousel-hero-split .carousel-hero-split-content {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .carousel-hero-split .carousel-hero-split-content h1,
+  .carousel-hero-split .carousel-hero-split-content h2 {
+    font-size: 40px;
+    line-height: 45px;
+  }
+
+  .carousel-hero-split .carousel-hero-split-content h1::after,
+  .carousel-hero-split .carousel-hero-split-content h2::after {
+    margin-left: 0;
+  }
+
+  .carousel-hero-split .carousel-hero-split-image img {
+    width: 90%;
+  }
+
+  .carousel-hero-split .carousel-hero-split-banner {
+    margin-top: -34px;
+  }
+
+  .carousel-hero-split .carousel-hero-split-banner-inner {
+    flex-direction: row;
+  }
+
+  .carousel-hero-split .carousel-hero-split-banner-text > * {
+    font-size: 18px;
+  }
+}
+
+@media (width >= 1024px) {
+  .carousel-hero-split .carousel-hero-split-main {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .carousel-hero-split .carousel-hero-split-content,
+  .carousel-hero-split .carousel-hero-split-image {
+    width: 50%;
+  }
+
+  .carousel-hero-split .no-image .carousel-hero-split-content {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-hero-split .carousel-hero-split-slide,
+  .carousel-hero-split .carousel-hero-split-banner,
+  .carousel-hero-split .carousel-hero-split-banner-icon img {
+    transition: none;
+  }
+}

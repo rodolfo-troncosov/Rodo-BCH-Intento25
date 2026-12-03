@@ -1,0 +1,31 @@
+{
+  "variantName": "tabs-vertical",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Category catalog: vertical category tabs with a 3-column grid of linked product cards per category",
+    "description": "Centered light-weight H2 with bold tail ('que quieres proteger') and 50px blue underline bar. Below: left column (20%) with bold label '¿Qué quieres proteger?' over a vertical radio-style tab list (icon + label, active tab blue bold with 2px left bar, inactive grey #8393A3); right column (80%) a 3-column grid of white cards (rounded image top, bold blue title, grey 2-line clamped description, 'CONOCE MÁS >' appears on hover, shadow on hover, fixed 335px height). Whole card links to a detail page. Vertical tab list (left 1/5 column on desktop, horizontal scroll/stack on mobile) with optional title row \"¿Qué quieres proteger?\". Each tab label cell may start with an :icon: (icons /icons/seguro-*.svg, gray #8393a3); the active tab is primary #295eff bold with a 2px inset left bar. To tint icons, fetch and inline the SVG and set its root fill to currentColor (or use a CSS mask). Panel cell holds repeated cards: picture, linked title (strong), description; block JS groups them into a 3-col grid (2 on tablet, 1 on mobile) of white cards (radius ~8px, 12px padding, image 180px object-fit cover rounded, title 16px bold navy, desc 14px gray clamp 2 lines, hover shadow + \"CONOCE MÁS\" footer with arrow revealed). Accessible tabs (role=tablist/tab/tabpanel, arrow keys)."
+  },
+  "contentPattern": {
+    "structure": "Optional first row with one cell: list title (e.g. \"¿Qué quieres proteger?\"). Then one row per tab. Cell 1: tab label, optionally starting with :icon-name:. Cell 2: repeated cards, each = picture paragraph, title (H3 or link-only paragraph linking to the detail page), description paragraph; an optional second link paragraph sets the card footer label",
+    "description": "Vertical category tabs (Destacados, Viaje, Salud, Protección, Hogar, Vida, Automotriz) titled '¿Qué quieres proteger?'; each panel is a grid of linked insurance cards (image, title, description, CONOCE MÁS) - 6/2/5/6/5/5/3 cards",
+    "blockContent": {
+      "baseBlock": "tabs",
+      "source": "get_block_details /block-collection/tabs",
+      "rows": "optional first single-cell row: tab list title ('¿Qué quieres proteger?'); then one row per tab",
+      "cells": [
+        "cell 1: tab label (optionally preceded by an :icon:)",
+        "cell 2: tab content - repeated card groups: image, linked bold title (H3 or strong link to the detail page), description paragraph; block code builds the 3-column card grid"
+      ],
+      "sourceSelector": "#catalogoSeguros > div.container.mx-auto > div.flex.flex-col.gap-\\[48px\\] > div.flex.flex-col.gap-5"
+    }
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Category catalog: vertical category tabs with a 3-column grid of linked product cards per category.",
+  "reuseGuidance": "Use tabs-steps for horizontal tabs whose panels are numbered step tiles.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas/seguros",
+  "sectionMetadata": {
+    "style": "centered"
+  }
+}

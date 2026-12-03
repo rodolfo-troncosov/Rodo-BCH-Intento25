@@ -1,0 +1,28 @@
+{
+  "variantName": "carousel-hero-split",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Hero promo slider at the top of a landing page: text left, product art right, optional call-to-action banner under a slide",
+    "description": "White band. 2-slide slider with dash indicators below: text left (blue H2 with short blue underline bar, grey paragraph with bold runs, slide link 'Conoce Más' hidden via inline style on slide 1) and a rounded promo image right (~45% width). Slide 1 also carries a full-width skewed dark-blue gradient banner (#5583ff->#295eff / navy) with a La Liga ball icon, white text '¿Aún no te has inscrito?' and a solid pill button 'INSCRIBETE'. Images are product art, not photo backgrounds, so the section is not colored. Hero carousel, 2 slides, white background: text left (H2 dark navy ~36px with short blue underline bar, paragraph with bold runs) and rounded image right. Slide 1 carries a trailing banner row (small icon image + \"¿Aún no te has inscrito?\" + INSCRIBETE pill button) rendered as a full-width dark-blue (#002884 -> #295eff gradient, skewed parallelogram edges) bar under the slide. Dots/arrows only if >1 slide; autoplay optional. Must decorate defensively (missing image, missing banner)."
+  },
+  "contentPattern": {
+    "structure": "One row per slide. Cell 1: image (picture only). Cell 2: H2 title, paragraph(s) (bold runs allowed), optional link-only paragraph (slide CTA). Optional banner: a paragraph that holds an icon/image AND text (e.g. :icon: or picture + \"¿Aún no te has inscrito?\") followed by a link-only paragraph (button). Everything from that paragraph on becomes the full-width banner. A third cell, when present, is used as the banner instead",
+    "description": "Slider with 2 slides: (1) 'Vive la pasión del fútbol español' + text + link to /personas/seguros/detalle/la-liga + La Liga banner image + inscription banner (ball icon, '¿Aún no te has inscrito?', INSCRIBETE -> /personas/la-liga); (2) 'Seguro de Viaje' + text + 'Conoce más' link + travel image",
+    "blockContent": {
+      "baseBlock": "carousel",
+      "source": "get_block_details /block-collection/carousel",
+      "rows": "one row per slide",
+      "cells": [
+        "cell 1: slide image",
+        "cell 2: H2 title, paragraph(s) with bold runs, link paragraph (slide CTA, e.g. 'Conoce Más'); optional trailing banner: a paragraph with a small icon image + text '¿Aún no te has inscrito?' followed by a link paragraph 'Inscribete' (block code renders it as the full-width banner under the slide)"
+      ],
+      "sourceSelector": "#bch-seguros-home-23-10 > div.container.mx-auto #slider #slide"
+    }
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Hero promo slider at the top of a landing page: text left, product art right, optional call-to-action banner under a slide.",
+  "reuseGuidance": "Use carousel-hero-pills when slides need thumbnail pill navigation; use hero for a single static banner image.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas/seguros"
+}

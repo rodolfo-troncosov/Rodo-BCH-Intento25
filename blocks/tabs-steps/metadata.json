@@ -1,0 +1,31 @@
+{
+  "variantName": "tabs-steps",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "How-to / onboarding steps for 2+ channels (e.g. app vs web), cycled with tabs, arrows and indicators",
+    "description": "Full-width #f5f9ff band. Centered two-line H2 ('¡Contratarlo es muy fácil!' bold / 'Lo puedes hacer en 4 simples pasos' light) + blue underline bar. Two horizontal tabs with icons (App Mi Banco, Banco en Línea) with an animated blue progress bar under the active one. Panel: 4 rounded white step tiles (icon + 2-line text, second line bold) joined by dotted connectors; last tile is navy (#002884) with white text and a check icon. Circular outline prev/next arrows on the sides and dash indicators below switch between the two tab panels (the slider and the tabs are one control). Horizontal centered tabs (2: App Mi Banco / Banco en Línea, each label with an :icon: mi-banco / earth; active = primary text + underline). Each panel is an ordered list of 4 steps: white rounded tiles (~150x120, shadow) with a blue icon on top and centered text (first line regular, second bold); the last step tile is dark navy (#002884) with white text and a white check icon. Dotted connectors between tiles. On desktop prev/next round outline arrows on the sides switch tabs; on mobile the tiles scroll horizontally. Section has light-blue background via section style."
+  },
+  "contentPattern": {
+    "structure": "One row per tab. Cell 1: tab label, optionally starting with :icon-name:. Cell 2: ordered (or unordered) list, one item per step: optional :icon-name: then text with a <br> and a bold second line. The last item is rendered as the highlighted navy final step. Without a list, each paragraph is a step",
+    "description": "Two tabs (App Mi Banco / Banco en Línea) each with 4 numbered step tiles (icon + text); arrows/dots cycle the tabs",
+    "blockContent": {
+      "baseBlock": "tabs",
+      "source": "get_block_details /block-collection/tabs",
+      "rows": "one row per tab (2)",
+      "cells": [
+        "cell 1: tab label with icon (:mi-banco: App Mi Banco / :earth: Banco en Línea)",
+        "cell 2: ordered list of 4 steps, each step text with a <br> and bold second line, optional :icon: per step"
+      ],
+      "sourceSelector": "#bch-seguros-home-23-10 > section.bg-brand-background > div.container.mx-auto.mb-7"
+    }
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "How-to / onboarding steps for 2+ channels (e.g. app vs web), cycled with tabs, arrows and indicators.",
+  "reuseGuidance": "Use tabs-vertical for category tabs with card grids.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas/seguros",
+  "sectionMetadata": {
+    "style": "light-blue, centered"
+  }
+}
