@@ -65,7 +65,22 @@ async function fetchNav() {
   if (!resp.ok) return null;
   const container = document.createElement('div');
   container.innerHTML = await resp.text();
+  // EDS renders loose list items as <li><p><a>…</a></p></li>: unwrap a paragraph that is
+  // the item's only child and holds a link, so items look like the authored <li><a>…</a></li>
+  container.querySelectorAll('li').forEach((li) => {
+    const kids = [...li.children];
+    if (kids.length === 1 && kids[0].tagName === 'P' && kids[0].querySelector('a')) {
+      kids[0].replaceWith(...kids[0].childNodes);
+    }
+  });
   mergeSplitLinks(container);
+  // EDS media are relative to the fragment (./media_…): resolve <picture> sources too
+  container.querySelectorAll('source[srcset]').forEach((source) => {
+    source.srcset = source.getAttribute('srcset').split(',').map((part) => {
+      const [url, descriptor] = part.trim().split(/\s+/);
+      return [new URL(url, resp.url).href, descriptor].filter(Boolean).join(' ');
+    }).join(', ');
+  });
   // resolve relative image paths against the fragment location, not the page
   container.querySelectorAll('img[src]').forEach((img) => {
     const raw = img.getAttribute('src');
@@ -190,10 +205,8 @@ function buildMegamenu(list, id) {
       const promo = el('div', 'nav-panel-promo');
       promo.append(...item.childNodes);
       promo.querySelectorAll('a').forEach((a) => a.classList.add('nav-panel-promo-link'));
-      // an authored image height caps the promo height (source sizes each banner box)
-      promo.querySelectorAll('img[height]').forEach((img) => {
-        img.style.maxHeight = `${img.getAttribute('height')}px`;
-      });
+      // promo height caps live in header.css: EDS rewrites img width/height to the
+      // image's intrinsic size, so authored attributes can't drive the layout
       inner.append(promo);
       previousWasGroup = false;
     }
