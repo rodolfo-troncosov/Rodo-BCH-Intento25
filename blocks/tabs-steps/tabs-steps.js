@@ -1,3 +1,5 @@
+import decorateIconTokens from '../../scripts/icon-tokens.js';
+
 const AUTOPLAY_MS = 8000;
 let instanceId = 0;
 
@@ -58,6 +60,7 @@ function buildStep(source, idx, total) {
 }
 
 export default function decorate(block) {
+  decorateIconTokens(block);
   instanceId += 1;
   const id = `tabs-steps-${instanceId}`;
   const rows = [...block.querySelectorAll(':scope > div')].filter((r) => r.children.length);

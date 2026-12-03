@@ -1,3 +1,5 @@
+import decorateIconTokens from '../../scripts/icon-tokens.js';
+
 const isLinkOnly = (el) => {
   const links = [...el.querySelectorAll('a')];
   return links.length > 0
@@ -5,6 +7,7 @@ const isLinkOnly = (el) => {
 };
 
 export default function decorate(block) {
+  decorateIconTokens(block);
   const ul = document.createElement('ul');
   [...block.querySelectorAll(':scope > div')].forEach((row) => {
     const cells = [...row.children];

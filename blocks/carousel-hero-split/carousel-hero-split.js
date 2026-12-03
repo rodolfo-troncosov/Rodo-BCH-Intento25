@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import decorateIconTokens from '../../scripts/icon-tokens.js';
 
 const AUTOPLAY_MS = 8000;
 let instanceId = 0;
@@ -77,6 +78,7 @@ function decorateContent(content) {
 }
 
 export default function decorate(block) {
+  decorateIconTokens(block);
   instanceId += 1;
   const id = `carousel-hero-split-${instanceId}`;
   const rows = [...block.querySelectorAll(':scope > div')];

@@ -146,7 +146,7 @@ header:has(> .header) {
 }
 
 .header .nav-tools a.nav-cta-mobile {
-  padding: 8px 20px;
+  padding: 8px 24px;
 }
 
 .header .nav-icon,
@@ -482,27 +482,20 @@ header:has(> .header) {
   display: block;
 }
 
-/* tablet: utility bar with popovers, relative main bar, both CTAs and "Menú" label */
-@media (width >= 900px) {
-  header:has(> .header) {
-    height: 108px;
+/* the source header uses a stepped container (Tailwind: 640 / 768 / 1024 / 1280 / 1536) with 15px padding */
+
+/* breakpoint-exception: source container steps to 640px (20px padding) and shows the "Menú" label from 640px (Tailwind sm) */
+@media (width >= 640px) {
+  .header {
+    --header-container-width: 640px;
   }
 
-  .header .nav-main {
-    position: relative;
-    z-index: auto;
-  }
-
-  .header .nav-tools .nav-cta-wrap {
-    display: block;
-  }
-
-  .header .nav-tools .nav-cta-wrap-mobile {
-    display: none;
+  .header .nav-main-inner {
+    padding-right: 20px;
+    padding-left: 20px;
   }
 
   .header .nav-hamburger {
-    margin-left: 0;
     padding-left: 16px;
   }
 
@@ -518,6 +511,42 @@ header:has(> .header) {
     width: 1px;
     height: 20px;
     background-color: rgb(255 255 255 / 25%);
+  }
+}
+
+/* breakpoint-exception: source switches to both CTAs at 768px (Tailwind md) */
+@media (width >= 768px) {
+  .header {
+    --header-container-width: 768px;
+  }
+
+  .header .nav-main-inner {
+    padding-right: var(--content-padding);
+    padding-left: var(--content-padding);
+  }
+
+  .header .nav-tools .nav-cta-wrap {
+    display: block;
+  }
+
+  .header .nav-tools .nav-cta-wrap-mobile {
+    display: none;
+  }
+}
+
+/* breakpoint-exception: source shows the utility bar and an in-flow main bar from 1024px (Tailwind lg) */
+@media (width >= 1024px) {
+  .header {
+    --header-container-width: 1024px;
+  }
+
+  header:has(> .header) {
+    height: 108px;
+  }
+
+  .header .nav-main {
+    position: relative;
+    z-index: auto;
   }
 
   .header .nav-utility {
@@ -544,7 +573,7 @@ header:has(> .header) {
 
   .header .nav-segments a {
     display: block;
-    padding: 8px 20px;
+    padding: 8px 14px;
     color: var(--brand-gray-dark);
     font-size: 13px;
     line-height: 24px;
@@ -628,7 +657,7 @@ header:has(> .header) {
     right: 0;
     z-index: 50;
     box-sizing: border-box;
-    width: calc(var(--header-container-width) / 4);
+    width: calc(var(--header-container-width) / 3);
     padding: 20px;
     border-radius: 16px;
     background-color: #fff;
@@ -816,8 +845,22 @@ header:has(> .header) {
 
 /* breakpoint-exception: source shows the full desktop nav from 1280px (Tailwind xl); at 1200px the measured row (logo + 6 items + 2 CTAs = 1232px) overflows the 1170px container. Desktop: main navigation + megamenus */
 @media (width >= 1280px) {
+  .header {
+    --header-container-width: 1280px;
+  }
+
   header:has(> .header) {
     height: 112px;
+  }
+
+  .header .nav-segments a {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  /* popovers are a quarter of the container from 1280px (a third below) */
+  .header .nav-drop-trigger[aria-expanded="true"] + .nav-popover {
+    width: calc(var(--header-container-width) / 4);
   }
 
   .header .nav-hamburger,
@@ -835,12 +878,12 @@ header:has(> .header) {
     align-self: stretch;
   }
 
-  .header .nav-sections > ul {
+  .header .nav-sections .nav-list {
     display: flex;
     gap: 24px;
   }
 
-  .header .nav-sections > ul > .nav-item {
+  .header .nav-sections .nav-list > .nav-item {
     display: flex;
   }
 

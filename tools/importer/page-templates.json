@@ -264,7 +264,7 @@
           "selector": [
             "#catalogoSeguros"
           ],
-          "style": "centered",
+          "style": "centered, heading-bar",
           "blocks": [
             "tabs-vertical"
           ],
@@ -279,7 +279,7 @@
             "#bch-seguros-home-23-10 > section.bg-brand-background",
             "section.bg-brand-background"
           ],
-          "style": "light-blue-full, centered",
+          "style": "light-blue-full, centered, heading-bar, heading-small",
           "blocks": [
             "tabs-steps"
           ],
@@ -306,7 +306,7 @@
           "selector": [
             "#bch-seguros-home-23-10 > section.container > div.container.mx-auto.mb-\\[100px\\]:nth-of-type(2)"
           ],
-          "style": "centered",
+          "style": "centered, heading-bar, outline-compact",
           "blocks": [],
           "defaultContent": [
             "#bch-seguros-home-23-10 > section.container > div.container.mx-auto:nth-of-type(2) h2",
@@ -320,7 +320,7 @@
           "selector": [
             "#bch-seguros-home-23-10 > section.container > div.container.mx-auto.mb-\\[100px\\]:nth-of-type(3)"
           ],
-          "style": "centered",
+          "style": "centered, heading-bar, heading-small",
           "blocks": [
             "cards-contact"
           ],
@@ -334,7 +334,7 @@
           "selector": [
             "#bch-seguros-home-23-10 > section.container > div.container.mx-auto:nth-of-type(4)"
           ],
-          "style": "centered",
+          "style": "centered, heading-bar, heading-small",
           "blocks": [
             "cards-document"
           ],
@@ -351,8 +351,159 @@
       ],
       "representativeUrl": "https://sitiospublicos.bancochile.cl/personas/la-liga",
       "description": "LALIGA campaign landing page with registration form",
-      "blocks": [],
-      "urlPattern": "/personas/la-liga"
+      "blocks": [
+        {
+          "name": "hero-split",
+          "instances": [
+            "main.modyo-widget > section:nth-of-type(1)"
+          ]
+        },
+        {
+          "name": "carousel-matches",
+          "instances": [
+            ".w-laliga-partidos"
+          ]
+        },
+        {
+          "name": "cards-icon-tiles",
+          "instances": [
+            "main.modyo-widget > section:nth-of-type(3) div.grid"
+          ]
+        },
+        {
+          "name": "cards-stat-footer",
+          "instances": [
+            "main.modyo-widget > section:nth-of-type(4) > div.grid"
+          ]
+        },
+        {
+          "name": "cards-badge-image",
+          "instances": [
+            "#seguros .slider-seguros"
+          ]
+        },
+        {
+          "name": "cards-numbered",
+          "instances": [
+            "main.modyo-widget > section:nth-of-type(6) div.grid"
+          ]
+        },
+        {
+          "name": "accordion",
+          "instances": [
+            "section.faqs-container .accordion-list"
+          ]
+        }
+      ],
+      "urlPattern": "/personas/la-liga",
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "Hero: Viaja a España",
+          "selector": [
+            "main.modyo-widget > section:nth-of-type(1)"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-split"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-2",
+          "name": "LaLiga sponsor band with match carousel",
+          "selector": [
+            "main.modyo-widget > section:nth-of-type(2)"
+          ],
+          "style": "purple, centered",
+          "blocks": [
+            "carousel-matches"
+          ],
+          "defaultContent": [
+            "main.modyo-widget > section:nth-of-type(2) > .sponsor img",
+            "main.modyo-widget > section:nth-of-type(2) > .titles p",
+            "main.modyo-widget > section:nth-of-type(2) > .titles img",
+            "#ppp_landing-btn-laliga-partidos-inscribete"
+          ]
+        },
+        {
+          "id": "section-3",
+          "name": "Prize: what the prize includes",
+          "selector": [
+            "main.modyo-widget > section:nth-of-type(3)"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-icon-tiles"
+          ],
+          "defaultContent": [
+            "main.modyo-widget > section:nth-of-type(3) > h2",
+            "main.modyo-widget > section:nth-of-type(3) > p"
+          ]
+        },
+        {
+          "id": "section-4",
+          "name": "How to accumulate options",
+          "selector": [
+            "main.modyo-widget > section:nth-of-type(4)"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-stat-footer"
+          ],
+          "defaultContent": [
+            "main.modyo-widget > section:nth-of-type(4) > h2"
+          ]
+        },
+        {
+          "id": "section-5",
+          "name": "Participating insurances",
+          "selector": [
+            "#seguros"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-badge-image"
+          ],
+          "defaultContent": [
+            "#seguros > h2",
+            "#ppp_landing-btn-seguros-inscribete"
+          ]
+        },
+        {
+          "id": "section-6",
+          "name": "Participa y gana: 5 steps",
+          "selector": [
+            "main.modyo-widget > section:nth-of-type(6)"
+          ],
+          "style": "dark, centered",
+          "blocks": [
+            "cards-numbered"
+          ],
+          "defaultContent": [
+            "main.modyo-widget > section:nth-of-type(6) .titles h2",
+            "main.modyo-widget > section:nth-of-type(6) .titles p",
+            "main.modyo-widget > section:nth-of-type(6) > .container > div.mt-6.flex",
+            "#ppp_landing-link-bases-promocion",
+            "#ppp_landing-link-hazte-cliente"
+          ]
+        },
+        {
+          "id": "section-7",
+          "name": "FAQ + legal",
+          "selector": [
+            "section.faqs-container"
+          ],
+          "style": "centered",
+          "blocks": [
+            "accordion"
+          ],
+          "defaultContent": [
+            "section.faqs-container h2.title",
+            "section.faqs-container .legal"
+          ]
+        }
+      ]
     }
   ],
   "metadata": {

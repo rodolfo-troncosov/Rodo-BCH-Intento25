@@ -1,0 +1,22 @@
+{
+  "variantName": "accordion",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "FAQ list of collapsible native details/summary items with a round + toggle",
+    "description": "17 Q&A items (details.accordion), two answers contain tables | No accordion block exists in the project; named accordion as requested by the orchestrator (the variant convention would be accordion-faq)."
+  },
+  "contentPattern": {
+    "structure": "one row per item: cell 1 question; cell 2 answer (paragraphs, lists, simple tables)",
+    "description": "17 Q&A items (details.accordion), two answers contain tables",
+    "sourceSelector": "section.faqs-container details.accordion"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "FAQ sections; answers may contain lists and simple tables.",
+  "reuseGuidance": "Use cards-expandable when items are visual cards rather than Q&A text.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas/la-liga",
+  "sectionMetadata": {
+    "style": "centered"
+  }
+}

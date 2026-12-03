@@ -12,6 +12,7 @@ import cardsIconParser from './parsers/cards-icon.js';
 import cardsBentoParser from './parsers/cards-bento.js';
 import cleanupTransformer from './transformers/bancochile-cleanup.js';
 import sectionsTransformer from './transformers/bancochile-sections.js';
+import pageCorrectionsTransformer from './transformers/bancochile-page-corrections.js';
 
 const PAGE_TEMPLATE = {
   "name": "personas",
@@ -230,7 +231,7 @@ const sectionTransformers = [sectionsTransformer];
 const fragmentTransformers = [];
 const lateTransformers = [...sectionTransformers, ...fragmentTransformers];
 // Page corrections ({sitename}-page-corrections.js, when it exists) run last.
-const correctionTransformers = [];
+const correctionTransformers = [pageCorrectionsTransformer];
 const transformers = [cleanupTransformer, ...lateTransformers, ...correctionTransformers];
 const earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
 // Catalog selectors (pageInstances, pageCleanup) count the <script> and <hr> elements the importer

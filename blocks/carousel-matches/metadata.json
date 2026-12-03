@@ -1,0 +1,22 @@
+{
+  "variantName": "carousel-matches",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Centered scroll-snap slider of fixture cards (date, two crests with VS, label, included items) with prev/next buttons",
+    "description": "Match carousel: 7 slides, each date ('Fin de semana del' + bold date), home crest + name, VS, away crest + name, optional match label, 3 included items with icons | Closest is carousel-peek (centered active slide, peeking neighbours, arrows), but its slides are full image tiles with overlaid text; these are content cards (date, two crests with VS, label, 3 icon boxes) with a highlighted border on the active one: under 80% similar."
+  },
+  "contentPattern": {
+    "structure": "one row per match: cell 1 home crest + away crest images (in order); cell 2 \"Fin de semana del\" + <strong>date</strong>, \"Home VS Away\" paragraph, optional <strong> label paragraph, <ul> of included items (icon image or :token: + text)",
+    "description": "Match carousel: 7 slides, each date ('Fin de semana del' + bold date), home crest + name, VS, away crest + name, optional match label, 3 included items with icons",
+    "sourceSelector": ".w-laliga-partidos .swiper-wrapper > article.swiper-slide"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Sports fixtures or event dates shown as cards with peeking neighbours; the centered card is highlighted.",
+  "reuseGuidance": "Use carousel-peek for image tiles with overlaid text; use carousel-featured for promo slides.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas/la-liga",
+  "sectionMetadata": {
+    "style": "purple, centered"
+  }
+}

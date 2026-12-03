@@ -1,0 +1,154 @@
+/* cards-badge-image: product image cards with an overlapping badge, icon + name and an outline CTA */
+.cards-badge-image > ul,
+.cards-badge-image > .prosemirror-editor ul {
+  display: flex;
+  gap: 23px;
+  margin: 0;
+  padding: 48px calc(50% - 127px) 8px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards-badge-image > ul::-webkit-scrollbar,
+.cards-badge-image > .prosemirror-editor ul::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-badge-image .cards-badge-image-card {
+  display: flex;
+  flex: 0 0 255px;
+  flex-direction: column;
+  padding: 8px;
+  box-sizing: border-box;
+  background-color: #f7f8fe;
+  color: #020e41;
+  scroll-snap-align: center;
+}
+
+.cards-badge-image .cards-badge-image-media {
+  position: relative;
+}
+
+.cards-badge-image .cards-badge-image-media picture,
+.cards-badge-image .cards-badge-image-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* badge straddles the top edge of the card */
+.cards-badge-image .cards-badge-image-badge {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  z-index: 1;
+  width: 150px;
+  margin: 0;
+  padding: 6px 12px;
+  box-sizing: border-box;
+  background-color: #fff;
+  color: #020e41;
+  font-size: var(--body-font-size-xs, 12px);
+  letter-spacing: 2px;
+  line-height: 16px;
+  text-align: center;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%);
+}
+
+.cards-badge-image .cards-badge-image-badge strong {
+  display: block;
+}
+
+.cards-badge-image .cards-badge-image-card[data-badge*="mensual"] .cards-badge-image-badge {
+  background-color: #00ffec;
+}
+
+.cards-badge-image .cards-badge-image-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.cards-badge-image .cards-badge-image-body p {
+  margin: 0;
+}
+
+.cards-badge-image .cards-badge-image-body p.cards-badge-image-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 17px 0 16px;
+  color: #000;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: left;
+}
+
+.cards-badge-image .cards-badge-image-icon,
+.cards-badge-image .cards-badge-image-icon .icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+}
+
+.cards-badge-image .cards-badge-image-icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.cards-badge-image .cards-badge-image-cta {
+  margin-top: auto;
+}
+
+.cards-badge-image a.cards-badge-image-button {
+  display: block;
+  width: 100%;
+  padding: 8px 0;
+  box-sizing: border-box;
+  border: 2px solid #020e41;
+  border-radius: 999px;
+  background: transparent;
+  color: #020e41;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 24px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease-in-out;
+}
+
+.cards-badge-image a.cards-badge-image-button:focus-visible {
+  background-color: #f1f1f1;
+}
+
+.cards-badge-image .cards-badge-image-card:hover a.cards-badge-image-button {
+  background-color: #f1f1f1;
+}
+
+@media (width >= 1024px) {
+  .cards-badge-image > ul,
+  .cards-badge-image > .prosemirror-editor ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 32px;
+    padding: 48px 16px 0;
+    overflow: visible;
+  }
+}
+
+@media (width >= 1200px) {
+  .cards-badge-image > ul,
+  .cards-badge-image > .prosemirror-editor ul {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

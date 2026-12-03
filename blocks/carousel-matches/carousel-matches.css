@@ -1,0 +1,294 @@
+/* carousel-matches: centered scroll-snap slider of match cards with peeking neighbours */
+.carousel-matches-container .carousel-matches-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.carousel-matches {
+  --carousel-matches-slide-width: min(66vw, 292px);
+  --carousel-matches-gap: 16px;
+  --carousel-matches-accent: #82ffed;
+
+  position: relative;
+  color: #fff;
+}
+
+.carousel-matches .carousel-matches-viewport {
+  position: relative;
+}
+
+.carousel-matches .carousel-matches-slides {
+  position: relative;
+  display: flex;
+  gap: var(--carousel-matches-gap);
+  margin: 0;
+  padding: 12px calc(50% - var(--carousel-matches-slide-width) / 2);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.carousel-matches .carousel-matches-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-matches .carousel-matches-slides:focus-visible {
+  outline: 2px solid var(--carousel-matches-accent);
+  outline-offset: 2px;
+}
+
+.carousel-matches .carousel-matches-slide {
+  flex: 0 0 var(--carousel-matches-slide-width);
+  scroll-snap-align: center;
+  display: flex;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.carousel-matches .carousel-matches-slide.active {
+  cursor: default;
+}
+
+.carousel-matches .carousel-matches-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  min-height: 370px;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--carousel-matches-accent);
+  background: linear-gradient(180deg, rgb(255 255 255 / 20%) 15%, rgb(255 255 255 / 0%));
+  opacity: 0.58;
+  transition: opacity 0.2s ease, background 0.2s ease, border-width 0.2s ease;
+}
+
+.carousel-matches .carousel-matches-slide.active .carousel-matches-card {
+  border-width: 3px;
+  background: #0a1861;
+  opacity: 1;
+}
+
+.carousel-matches .carousel-matches-card p {
+  margin: 0;
+}
+
+.carousel-matches .carousel-matches-date {
+  width: 100%;
+  font-size: 12px;
+  line-height: 21px;
+  letter-spacing: 3px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.carousel-matches .carousel-matches-date strong {
+  display: block;
+}
+
+.carousel-matches .carousel-matches-teams {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.carousel-matches .carousel-matches-team {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.carousel-matches .carousel-matches-crest img {
+  display: block;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.carousel-matches .carousel-matches-team-name,
+.carousel-matches .carousel-matches-vs {
+  font-family: "LaLiga Headline", impact, "Arial Narrow Bold", sans-serif;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.carousel-matches .carousel-matches-team-name {
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.carousel-matches .carousel-matches-vs {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.carousel-matches .carousel-matches-label {
+  min-height: 17px;
+  font-size: 12px;
+  line-height: 21px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.carousel-matches .carousel-matches-note {
+  font-size: 12px;
+  text-align: center;
+}
+
+.carousel-matches .carousel-matches-includes {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carousel-matches .carousel-matches-include {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 84px;
+  padding: 8px 4px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 15%);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.carousel-matches .carousel-matches-include-icon,
+.carousel-matches .carousel-matches-include-icon .icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+}
+
+.carousel-matches .carousel-matches-include-icon img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+/* prev / next */
+.carousel-matches .carousel-matches-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 70px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--carousel-matches-accent);
+  color: #011083;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.2s ease;
+}
+
+.carousel-matches .carousel-matches-nav::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-top: 3px solid currentcolor;
+  border-left: 3px solid currentcolor;
+}
+
+.carousel-matches .carousel-matches-prev {
+  left: 6px;
+}
+
+.carousel-matches .carousel-matches-prev::before {
+  margin-left: 4px;
+  transform: rotate(-45deg);
+}
+
+.carousel-matches .carousel-matches-next {
+  right: 6px;
+}
+
+.carousel-matches .carousel-matches-next::before {
+  margin-right: 4px;
+  transform: rotate(135deg);
+}
+
+.carousel-matches .carousel-matches-nav:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carousel-matches .carousel-matches-nav:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (width >= 768px) {
+  .carousel-matches {
+    --carousel-matches-gap: 36px;
+  }
+
+  .carousel-matches .carousel-matches-date,
+  .carousel-matches .carousel-matches-label {
+    font-size: 14px;
+  }
+
+  .carousel-matches .carousel-matches-team-name {
+    font-size: 20px;
+  }
+
+  .carousel-matches .carousel-matches-vs {
+    font-size: 36px;
+  }
+
+  .carousel-matches .carousel-matches-include {
+    font-size: 12px;
+  }
+
+  .carousel-matches .carousel-matches-nav {
+    width: 55px;
+    height: 100px;
+  }
+
+  .carousel-matches .carousel-matches-nav::before {
+    width: 14px;
+    height: 14px;
+  }
+
+  .carousel-matches .carousel-matches-prev {
+    left: 20px;
+  }
+
+  .carousel-matches .carousel-matches-next {
+    right: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-matches .carousel-matches-card {
+    transition: none;
+  }
+}

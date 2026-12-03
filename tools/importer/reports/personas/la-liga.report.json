@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://sitiospublicos.bancochile.cl/personas/la-liga",
+  "path": "personas/la-liga",
+  "timestamp": "2026-12-03T13:22:48.889Z",
+  "title": "La Liga",
+  "template": "la-liga",
+  "blocks": [
+    "hero-split",
+    "carousel-matches",
+    "cards-icon-tiles",
+    "cards-stat-footer",
+    "cards-badge-image",
+    "cards-numbered",
+    "accordion"
+  ],
+  "importScript": "240e2c899c43"
+}

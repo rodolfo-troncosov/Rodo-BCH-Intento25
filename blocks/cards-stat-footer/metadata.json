@@ -1,0 +1,22 @@
+{
+  "variantName": "cards-stat-footer",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Bordered text cards ending in a solid colored band carrying a stat value",
+    "description": "5 option cards: title, small text with bold run, footer band 'Acumulas' + bold option count (+ optional note) | No cards variant has text-only cards with a solid colored footer band carrying a big stat value; cards-icon (icon/title/description/link) is under 80% similar."
+  },
+  "contentPattern": {
+    "structure": "one row per card: cell 1 title paragraph + small text; cell 2 footer band (\"Acumulas\" + <strong>N opciones</strong>, optional note paragraph)",
+    "description": "5 option cards: title, small text with bold run, footer band 'Acumulas' + bold option count (+ optional note)",
+    "sourceSelector": "main.modyo-widget > section.mt-17 article"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Ways to earn points/options, each with the amount earned in a highlighted footer band.",
+  "reuseGuidance": "Use cards-icon when cards need an icon and link instead of a stat band.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas/la-liga",
+  "sectionMetadata": {
+    "style": "centered"
+  }
+}

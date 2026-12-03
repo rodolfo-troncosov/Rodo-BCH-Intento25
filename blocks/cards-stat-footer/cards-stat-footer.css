@@ -1,0 +1,169 @@
+/* cards-stat-footer: bordered text cards with a solid colored stat band at the bottom */
+
+/* LaLiga campaign display fonts, served cross-origin (CORS *) from assets.bancochile.cl */
+@font-face {
+  font-family: "LaLiga Players Regular";
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://assets.bancochile.cl/uploads/000/114/695/a515a136-8da5-4bec-a310-0632c1e99d32/original/LALIGAPlayers-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "LaLiga Headline Regular";
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://assets.bancochile.cl/uploads/000/114/694/615a1f1e-57de-4524-b13f-735fc6fdb0c9/original/LALIGAHeadline-StdRegular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "LaLiga Headline Bold";
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://assets.bancochile.cl/uploads/000/114/693/e7f779e9-a542-4478-8c04-0a62031f2b89/original/LALIGAHeadline-StdBold.woff2") format("woff2");
+}
+
+.cards-stat-footer {
+  --cards-stat-footer-color: #22009b;
+}
+
+.cards-stat-footer > ul,
+.cards-stat-footer > .prosemirror-editor ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-stat-footer .cards-stat-footer-card {
+  display: flex;
+  flex-direction: column;
+  border: 3px solid var(--cards-stat-footer-color);
+  background-color: #fff;
+  text-align: left;
+}
+
+/* cards 3-5 (seguros) use the darker plum band */
+.cards-stat-footer .cards-stat-footer-card:nth-child(n + 3) {
+  --cards-stat-footer-color: #250148;
+}
+
+.cards-stat-footer .cards-stat-footer-body {
+  flex: 1 1 auto;
+  padding: 16px 24px 24px;
+  color: #000;
+}
+
+.cards-stat-footer .cards-stat-footer-body > :first-child {
+  margin-top: 0;
+}
+
+.cards-stat-footer .cards-stat-footer-body > :last-child {
+  margin-bottom: 0;
+}
+
+.cards-stat-footer .cards-stat-footer-body p {
+  margin: 0;
+  color: #000;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cards-stat-footer .cards-stat-footer-body strong {
+  font-weight: 700;
+}
+
+.cards-stat-footer .cards-stat-footer-body .cards-stat-footer-title {
+  margin: 0 0 24px;
+  color: #000;
+  font-family: "LaLiga Players Regular", impact, "Arial Narrow Bold", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 33px;
+  text-transform: uppercase;
+}
+
+.cards-stat-footer .cards-stat-footer-band {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 16px;
+  background-color: var(--cards-stat-footer-color);
+  color: #fff;
+  font-family: "LaLiga Headline Regular", impact, "Arial Narrow Bold", sans-serif;
+  font-size: 24px;
+  line-height: 32px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* mobile: "Acumulas N opciones" on one line */
+.cards-stat-footer .cards-stat-footer-band br {
+  display: none;
+}
+
+.cards-stat-footer .cards-stat-footer-band p {
+  margin: 0;
+  color: #fff;
+}
+
+.cards-stat-footer .cards-stat-footer-value {
+  font-family: "LaLiga Headline Bold", impact, "Arial Narrow Bold", sans-serif;
+  font-weight: 700;
+}
+
+.cards-stat-footer .cards-stat-footer-note {
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  line-height: 24px;
+}
+
+@media (width >= 600px) {
+  .cards-stat-footer > ul,
+  .cards-stat-footer > .prosemirror-editor ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 1024px) {
+  .cards-stat-footer > ul,
+  .cards-stat-footer > .prosemirror-editor ul {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 16px;
+  }
+
+  .cards-stat-footer .cards-stat-footer-card {
+    display: grid;
+    grid-template-rows: 1fr 140px;
+  }
+
+  .cards-stat-footer .cards-stat-footer-body {
+    padding-bottom: 8px;
+  }
+
+  .cards-stat-footer .cards-stat-footer-body .cards-stat-footer-title {
+    min-height: 100px;
+    margin-bottom: 24px;
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .cards-stat-footer .cards-stat-footer-band {
+    padding: 24px 40px;
+    font-size: 32px;
+    line-height: 30px;
+  }
+
+  .cards-stat-footer .cards-stat-footer-band br {
+    display: inline;
+  }
+
+  .cards-stat-footer .cards-stat-footer-note {
+    font-size: 12px;
+    line-height: 24px;
+  }
+}

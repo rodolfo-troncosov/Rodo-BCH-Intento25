@@ -1,3 +1,5 @@
+import decorateIconTokens from '../../scripts/icon-tokens.js';
+
 function iconImg(name) {
   const codeBase = (window.hlx && window.hlx.codeBasePath) || '';
   const span = document.createElement('span');
@@ -13,6 +15,7 @@ function iconImg(name) {
 }
 
 export default function decorate(block) {
+  decorateIconTokens(block);
   const ul = document.createElement('ul');
   [...block.querySelectorAll(':scope > div')].forEach((row) => {
     const cells = [...row.children];

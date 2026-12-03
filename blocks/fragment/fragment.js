@@ -34,6 +34,13 @@ export async function loadFragment(path) {
       resetAttributeBase('img', 'src');
       resetAttributeBase('source', 'srcset');
 
+      // resolve relative links (e.g. a form block's "form.json") against the fragment, not the page
+      main.querySelectorAll('a[href]').forEach((a) => {
+        const href = a.getAttribute('href');
+        if (/^([a-z][a-z0-9+.-]*:|\/|#|\?)/i.test(href)) return;
+        a.href = new URL(href, new URL(path, window.location)).href;
+      });
+
       decorateMain(main);
       await loadSections(main);
       return main;

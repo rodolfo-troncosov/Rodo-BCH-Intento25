@@ -280,15 +280,33 @@ main > .section:first-of-type {
   margin-top: 0;
 }
 
-/* section intro: heading + grey subtitle */
+/* section intro: heading + grey subtitle.
+   The subtitle is the text paragraph (not a button or picture) of a wrapper that has an h2;
+   matched by feature instead of `h2 + p` so it survives the DA quick-edit wrappers.
+   :where() keeps the specificity of the former `h2 + p` selectors. */
 main .default-content-wrapper h2 {
   margin: 0;
   line-height: 1.25;
 }
 
-main .default-content-wrapper h2 + p {
+main .default-content-wrapper:has(h2) p:where(:not(.button-wrapper, :has(picture))) {
   margin: 8px 0 0;
   color: var(--muted-text-color);
+}
+
+/* heading-bar (seguros) intro paragraph */
+main .heading-bar .default-content-wrapper:has(h2) p:where(:not(.button-wrapper, :has(picture))) {
+  margin-top: 16px;
+  color: var(--brand-gray);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (width >= 900px) {
+  main .heading-bar .default-content-wrapper:has(h2) p:where(:not(.button-wrapper, :has(picture))) {
+    font-size: 18px;
+    line-height: 27px;
+  }
 }
 
 main .default-content-wrapper:has(h2) {
@@ -441,18 +459,20 @@ main > .section.light-blue > div {
 }
 
 /* split default content: section label, lead text and text links */
-main > .section.split > .default-content-wrapper > p {
+main > .section.split > .default-content-wrapper p {
   margin: 0;
 }
 
-main > .section.light-blue.split > .default-content-wrapper > p:only-child {
+main > .section.light-blue.split > .default-content-wrapper > p:only-child,
+main > .section.light-blue.split > .default-content-wrapper > .prosemirror-editor:only-child p {
   font-size: 24px;
   font-weight: 300;
   line-height: 32px;
   color: var(--heading-color);
 }
 
-main > .section.split:not(.light-blue) > .default-content-wrapper:first-child:not(:has(h2)) > p:only-child {
+main > .section.split:not(.light-blue) > .default-content-wrapper:first-child:not(:has(h2)) > p:only-child,
+main > .section.split:not(.light-blue) > .default-content-wrapper:first-child:not(:has(h2)) > .prosemirror-editor:only-child p {
   font-size: var(--body-font-size-s);
   font-weight: 700;
   color: var(--muted-text-color);
@@ -478,3 +498,518 @@ main > .section.split > .default-content-wrapper:last-child:not(:first-child) a:
   color: var(--brand-primary);
   text-decoration: none;
 }
+
+/* ---- /personas/seguros section styles (Section Metadata `style`) ---- */
+
+/* light-blue-full: full-bleed #f5f9ff band */
+main > .section.light-blue-full {
+  padding: 28px 0 50px;
+  background-color: var(--brand-background);
+}
+
+main > .section.light-blue-full.centered:has(> .default-content-wrapper > h2:first-child) {
+  padding-top: 28px;
+}
+
+/* heading-bar: regular-weight section heading with a short blue bar under it */
+main > .section.heading-bar .default-content-wrapper h2 {
+  font-weight: 400;
+}
+
+main > .section.heading-bar .default-content-wrapper h2::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 2px;
+  margin: 16px auto 0;
+  border-radius: 9999px;
+  background-color: var(--brand-primary);
+}
+
+main > .section.heading-bar .default-content-wrapper:has(h2) {
+  margin-bottom: 40px;
+}
+
+main > .section.heading-bar .default-content-wrapper p.button-wrapper {
+  margin-top: 16px;
+}
+
+/* heading-small: 26px section heading */
+@media (width >= 900px) {
+  main > .section.heading-small .default-content-wrapper h2 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+}
+
+/* outline-compact: small uppercase outline pill for secondary buttons */
+main > .section.outline-compact a.button.secondary:any-link {
+  padding: 8px 24px;
+  border: 2px solid #a3b7f5;
+  border-radius: 9999px;
+  background-color: var(--background-color);
+  color: var(--brand-primary);
+  font-size: 12px;
+  letter-spacing: 0.4px;
+}
+
+main > .section.outline-compact a.button.secondary:any-link:hover,
+main > .section.outline-compact a.button.secondary:any-link:focus-visible {
+  border-color: var(--brand-primary-light);
+  background-color: var(--background-color);
+  color: var(--brand-primary);
+}
+
+/* stylelint-disable no-descending-specificity -- la-liga section variants below are scoped by distinct section classes */
+
+/* purple: solid LaLiga band (#22009b), white text, cyan pill CTA */
+main > .section.purple,
+main > .section.purple.centered {
+  margin: 0;
+  padding: 40px 0;
+  background-color: #22009b;
+  color: #fff;
+}
+
+main > .section.purple .default-content-wrapper p {
+  margin: 0;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 24px;
+}
+
+main > .section.purple .default-content-wrapper strong {
+  font-weight: 700;
+}
+
+main > .section.purple .default-content-wrapper p:has(> picture:only-child) {
+  line-height: 0;
+}
+
+/* logo, lead, headline, image: told apart by position. `p:nth-child(n):nth-of-type(n)` equals the
+   former `p:first-child + p …` chains; the .prosemirror-editor twins anchor the position on the
+   DA quick-edit wrapper. */
+main > .section.purple .default-content-wrapper p:first-child img,
+main > .section.purple .default-content-wrapper .prosemirror-editor:first-child p img {
+  width: 360px;
+}
+
+main > .section.purple .default-content-wrapper p:nth-child(2):nth-of-type(2),
+main > .section.purple .default-content-wrapper .prosemirror-editor:nth-child(2):nth-of-type(2) p {
+  margin-top: 62px;
+}
+
+main > .section.purple .default-content-wrapper p:nth-child(3):nth-of-type(3),
+main > .section.purple .default-content-wrapper .prosemirror-editor:nth-child(3):nth-of-type(3) p {
+  margin-top: 16px;
+  font-size: 32px;
+  line-height: 40px;
+}
+
+main > .section.purple .default-content-wrapper p:nth-child(4):nth-of-type(4),
+main > .section.purple .default-content-wrapper .prosemirror-editor:nth-child(4):nth-of-type(4) p {
+  margin-top: 24px;
+}
+
+main > .section.purple .default-content-wrapper p:nth-child(4):nth-of-type(4) img,
+main > .section.purple .default-content-wrapper .prosemirror-editor:nth-child(4):nth-of-type(4) p img {
+  width: 360px;
+}
+
+main > .section.purple .default-content-wrapper:last-child:not(:first-child) {
+  margin-top: 28px;
+}
+
+main > .section.purple a.button.primary:any-link {
+  width: 300px;
+  border-color: #00ffec;
+  background-color: #00ffec;
+  color: #000;
+}
+
+main > .section.purple a.button.primary:any-link:hover,
+main > .section.purple a.button.primary:any-link:focus-visible {
+  border-color: #82ffed;
+  background-color: #82ffed;
+  color: #000;
+}
+
+main > .section.purple a.button:focus-visible {
+  outline-color: #fff;
+}
+
+@media (width >= 768px) {
+  main > .section.purple .default-content-wrapper p:first-child img,
+  main > .section.purple .default-content-wrapper .prosemirror-editor:first-child p img {
+    width: 550px;
+  }
+
+  main > .section.purple .default-content-wrapper p:nth-child(4):nth-of-type(4) img,
+  main > .section.purple .default-content-wrapper .prosemirror-editor:nth-child(4):nth-of-type(4) p img {
+    width: 660px;
+  }
+}
+
+/* dark: "Participa y gana" navy band with a texture image, white text and outline pill */
+main > .section.dark {
+  margin: 0;
+  padding: 36px 0 60px;
+  background: #121a4a url("https://assets.bancochile.cl/uploads/000/115/519/009a225e-ed36-4c73-bf17-d4f2af7173b1/original/Frame_1618874205.webp") center / cover no-repeat;
+  color: #fff;
+}
+
+main > .section.dark .default-content-wrapper h2 {
+  color: #fff;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+main > .section.dark .default-content-wrapper p,
+main > .section.dark .default-content-wrapper:has(h2) p:where(:not(.button-wrapper, :has(picture))) {
+  margin: 8px 0 0;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 24px;
+}
+
+main > .section.dark .default-content-wrapper strong {
+  font-weight: 700;
+}
+
+/* closing rows: promo validity + bases link, then "hazte cliente" text + button */
+main > .section.dark .default-content-wrapper:last-child:not(:first-child) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  row-gap: 16px;
+  margin-top: 44px;
+}
+
+main > .section.dark .default-content-wrapper:last-child:not(:first-child) p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+main > .section.dark .default-content-wrapper:last-child:not(:first-child) > p:first-child,
+main > .section.dark .default-content-wrapper:last-child:not(:first-child) > .prosemirror-editor:first-child p {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+main > .section.dark .default-content-wrapper:last-child:not(:first-child) p:not(.button-wrapper) > a:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 32px;
+  text-decoration: underline;
+  text-transform: uppercase;
+}
+
+main > .section.dark .default-content-wrapper:last-child:not(:first-child) p:not(.button-wrapper) > a:any-link::after {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+}
+
+main > .section.dark .default-content-wrapper:last-child:not(:first-child) p:not(.button-wrapper) > a:hover {
+  color: #82ffed;
+}
+
+main > .section.dark a.button.secondary:any-link {
+  padding: 16px 24px;
+  border: 2px solid #fff;
+  background-color: transparent;
+  color: #fff;
+}
+
+main > .section.dark a.button.secondary:any-link:hover,
+main > .section.dark a.button.secondary:any-link:focus-visible {
+  border-color: #fff;
+  background-color: #fff;
+  color: #121a4a;
+}
+
+main > .section.dark a:focus-visible {
+  outline-color: #82ffed;
+}
+
+@media (width >= 900px) {
+  main > .section.dark .default-content-wrapper:last-child:not(:first-child) {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: 36px 32px;
+  }
+
+  /* grid items: the paragraphs, or in DA quick-edit the .prosemirror-editor boxes that wrap them */
+  main > .section.dark .default-content-wrapper:last-child:not(:first-child) > p:nth-child(odd),
+  main > .section.dark .default-content-wrapper:last-child:not(:first-child) > .prosemirror-editor:nth-child(odd),
+  main > .section.dark .default-content-wrapper:last-child:not(:first-child) > .prosemirror-editor:nth-child(odd) p {
+    justify-self: end;
+  }
+
+  main > .section.dark .default-content-wrapper:last-child:not(:first-child) > p:nth-child(even),
+  main > .section.dark .default-content-wrapper:last-child:not(:first-child) > .prosemirror-editor:nth-child(even),
+  main > .section.dark .default-content-wrapper:last-child:not(:first-child) > .prosemirror-editor:nth-child(even) p {
+    justify-self: start;
+  }
+}
+
+main > .section.dark.centered:has(> .default-content-wrapper > h2) {
+  padding-top: 36px;
+}
+
+main > .section.purple .default-content-wrapper:first-child {
+  margin-bottom: 28px;
+}
+
+/* la-liga: the hero band butts against the following colored band */
+main > .section:has(> .hero-split-wrapper) {
+  margin-bottom: 0;
+}
+
+/* la-liga section headings (white sections) */
+main > .section:has(> .cards-icon-tiles-wrapper > .cards-icon-tiles.prize),
+main > .section.centered:has(> .cards-icon-tiles-wrapper > .cards-icon-tiles.prize) {
+  margin-block: 0;
+  padding-top: 100px;
+}
+
+main > .section:has(> .cards-icon-tiles-wrapper > .cards-icon-tiles.prize) > div,
+main > .section:has(> .cards-stat-footer-wrapper) > div {
+  padding-inline: 32px;
+}
+
+main > .section:has(> .cards-icon-tiles-wrapper > .cards-icon-tiles.prize) .default-content-wrapper:has(h2) {
+  margin-bottom: 12px;
+}
+
+main > .section:has(> .cards-icon-tiles-wrapper > .cards-icon-tiles.prize) .default-content-wrapper h2 {
+  color: #011083;
+  font-family: "LaLiga Players Regular", impact, "Arial Narrow Bold", sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 40px;
+  text-transform: uppercase;
+}
+
+main > .section:has(> .cards-icon-tiles-wrapper > .cards-icon-tiles.prize) .default-content-wrapper:has(h2) p:where(:not(.button-wrapper, :has(picture))) {
+  margin-top: 16px;
+  color: var(--brand-gray-dark);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+main > .section:has(> .cards-stat-footer-wrapper),
+main > .section.centered:has(> .default-content-wrapper > h2):has(> .cards-stat-footer-wrapper) {
+  margin-block: 68px 0;
+  padding-top: 0;
+}
+
+main > .section:has(> .cards-badge-image-wrapper),
+main > .section.centered:has(> .default-content-wrapper > h2):has(> .cards-badge-image-wrapper) {
+  margin-block: 68px 0;
+  padding: 0 0 88px;
+}
+
+main > .section:has(> .cards-stat-footer-wrapper) .default-content-wrapper h2,
+main > .section:has(> .cards-badge-image-wrapper) .default-content-wrapper h2 {
+  color: #011083;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+main > .section:has(> .cards-badge-image-wrapper) .default-content-wrapper h2 {
+  font-size: 40px;
+  letter-spacing: -2px;
+}
+
+main > .section:has(> .cards-badge-image-wrapper) .default-content-wrapper:has(h2) {
+  margin-bottom: 8px;
+}
+
+main > .section:has(> .cards-stat-footer-wrapper) .default-content-wrapper:has(h2) {
+  margin-bottom: 40px;
+}
+
+main > .section:has(> .cards-badge-image-wrapper) .default-content-wrapper:last-child:not(:first-child) {
+  margin-top: 56px;
+}
+
+main > .section:has(> .cards-badge-image-wrapper) a.button.primary:any-link {
+  width: 300px;
+  border-color: #0c1fff;
+  background-color: #0c1fff;
+}
+
+main > .section:has(> .cards-badge-image-wrapper) a.button.primary:any-link:hover,
+main > .section:has(> .cards-badge-image-wrapper) a.button.primary:any-link:focus-visible {
+  border-color: var(--brand-primary-light);
+  background-color: var(--brand-primary-light);
+}
+
+main > .section:has(> .accordion-wrapper),
+main > .section.centered:has(> .default-content-wrapper > h2):has(> .accordion-wrapper) {
+  margin-block: 0;
+  padding: 60px 0;
+}
+
+main > .section:has(> .accordion-wrapper) .default-content-wrapper:last-child:not(:first-child) {
+  margin-top: 32px;
+  padding-inline: calc(var(--content-padding) + 24px);
+}
+
+main > .section:has(> .accordion-wrapper) .default-content-wrapper:last-child:not(:first-child) p {
+  margin: 0;
+  color: var(--brand-gray-dark);
+  font-size: 14px;
+  line-height: 24px;
+  text-align: left;
+}
+
+/* stylelint-enable no-descending-specificity */
+
+/* stylelint-disable no-descending-specificity */
+
+/* LaLiga registration modal fragment (/personas/modals/inscripcion-la-liga):
+   promo panel (form-promo) beside the form (form-intro) */
+@font-face {
+  font-family: "LaLiga Headline Bold";
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://assets.bancochile.cl/uploads/000/114/693/e7f779e9-a542-4478-8c04-0a62031f2b89/original/LALIGAHeadline-StdBold.woff2") format("woff2");
+}
+
+.section.form-promo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: var(--brand-navy);
+  color: #fff;
+}
+
+.section.form-promo .default-content-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 24px;
+  text-align: center;
+}
+
+/* background image: a first paragraph holding only a picture, stretched behind the text.
+   In DA quick-edit it sits in .prosemirror-editor > .ProseMirror; that wrapper box is the flex
+   item, so it takes the absolute layer and its inner editor box is stretched to fill it. */
+.section.form-promo .default-content-wrapper > p:first-child:has(> picture:only-child),
+.section.form-promo .default-content-wrapper > .prosemirror-editor:first-child p:has(> picture:only-child),
+.section.form-promo .default-content-wrapper > .prosemirror-editor:first-child:has(p > picture:only-child) {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.section.form-promo .default-content-wrapper > .prosemirror-editor:first-child:has(p > picture:only-child) > * {
+  height: 100%;
+}
+
+.section.form-promo .default-content-wrapper > p:first-child:has(> picture:only-child) picture,
+.section.form-promo .default-content-wrapper > .prosemirror-editor:first-child p:has(> picture:only-child) picture {
+  display: block;
+  height: 100%;
+}
+
+.section.form-promo .default-content-wrapper > p:first-child:has(> picture:only-child) img,
+.section.form-promo .default-content-wrapper > .prosemirror-editor:first-child p:has(> picture:only-child) img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section.form-promo .default-content-wrapper > :not(p:first-child) {
+  position: relative;
+}
+
+.section.form-promo h2 {
+  margin: 0;
+  color: #fff;
+  font-family: "LaLiga Headline Bold", impact, "Arial Narrow Bold", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.section.form-promo p {
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+/* bottom logo pushed to the end of the flex column (editor: its wrapper box is the flex item) */
+.section.form-promo .default-content-wrapper > p:last-child,
+.section.form-promo .default-content-wrapper > .prosemirror-editor:last-child,
+.section.form-promo .default-content-wrapper > .prosemirror-editor:last-child p {
+  margin-top: auto;
+}
+
+.section.form-promo .default-content-wrapper > p:last-child img,
+.section.form-promo .default-content-wrapper > .prosemirror-editor:last-child p img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+.section.form-intro h2 {
+  margin: 0;
+  color: #011083;
+  font-family: var(--body-font-family);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.section.form-intro h2 strong {
+  display: block;
+  font-weight: 700;
+}
+
+@media (width >= 768px) {
+  .section.form-promo .default-content-wrapper {
+    min-height: 550px;
+    padding: 32px;
+  }
+
+  .section.form-promo h2 {
+    font-size: 40px;
+  }
+
+  .section.form-intro {
+    padding-block: 8px;
+  }
+
+  .section.form-intro h2 {
+    font-size: 26px;
+  }
+}
+
+/* stylelint-enable no-descending-specificity */

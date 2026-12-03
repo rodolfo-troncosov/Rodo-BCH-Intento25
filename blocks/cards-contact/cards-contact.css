@@ -18,7 +18,7 @@
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  padding: 36px 12px 20px;
+  padding: 36px 12px 24px;
   border-radius: 16px;
   background-color: var(--background-color);
   box-shadow: 0 4px 12px rgb(42 52 61 / 10%);
@@ -49,6 +49,7 @@
   transform: translate(-50%, -50%);
 }
 
+.cards-contact .cards-contact-icon .icon,
 .cards-contact .cards-contact-icon img {
   width: 26px;
   height: 26px;
@@ -72,7 +73,7 @@
 }
 
 .cards-contact .cards-contact-value a {
-  color: var(--brand-blue-dark);
+  color: var(--brand-navy);
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
@@ -84,9 +85,10 @@
 }
 
 .cards-contact .cards-contact-note {
+  margin-top: 8px;
   color: var(--brand-gray);
   font-size: 14px;
-  line-height: 20px;
+  line-height: 24px;
 }
 
 .cards-contact .cards-contact-value + .cards-contact-note {

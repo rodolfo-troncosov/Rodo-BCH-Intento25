@@ -1,0 +1,22 @@
+{
+  "variantName": "cards-badge-image",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Product cards with an overlapping badge on the image, icon + name and an outline CTA button; grid on desktop, swipe row on mobile",
+    "description": "6 insurance cards: badge (prima única/mensual + N opciones), image, icon + name, CONTRATAR link to the insurance detail/catalog page | Product image card with an overlapping badge (prima única/mensual + N opciones), icon + name and an outline CONTRATAR button, grid on desktop and swipe row on mobile. cards-icon / cards-horizontal / tabs-vertical cards differ in image pattern and badge: under 80% similar."
+  },
+  "contentPattern": {
+    "structure": "one row per product: cell 1 product image; cell 2 badge paragraph (line 1 <br> <strong>line 2</strong>), title paragraph (icon :token: or image + name), CTA link paragraph",
+    "description": "6 insurance cards: badge (prima única/mensual + N opciones), image, icon + name, CONTRATAR link to the insurance detail/catalog page",
+    "sourceSelector": "#seguros .slider-seguros .swiper-slide"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Participating products (insurances) with a badge such as \"Prima única / 50 opciones\".",
+  "reuseGuidance": "Use cards-icon for icon cards without product images; use cards-horizontal for side-by-side image/text cards.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas/la-liga",
+  "sectionMetadata": {
+    "style": "centered"
+  }
+}

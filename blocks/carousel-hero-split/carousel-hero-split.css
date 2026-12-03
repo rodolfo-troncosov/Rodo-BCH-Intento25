@@ -70,7 +70,7 @@
 }
 
 .carousel-hero-split .carousel-hero-split-content p strong {
-  color: var(--brand-gray-dark);
+  color: inherit;
 }
 
 .carousel-hero-split .carousel-hero-split-content p.carousel-hero-split-cta {
@@ -103,7 +103,7 @@
 /* banner: skewed dark-blue bar under the slide */
 .carousel-hero-split .carousel-hero-split-banner {
   margin: 8px 0 4px;
-  padding: 12px 20px;
+  padding: 12px 24px;
   background: linear-gradient(90deg, #011083 0%, var(--brand-blue-dark) 100%);
   transform: skewX(-12deg);
   transition: transform 0.5s, box-shadow 0.5s;
@@ -158,15 +158,15 @@
 .carousel-hero-split .carousel-hero-split-banner a.carousel-hero-split-banner-cta {
   display: inline-block;
   margin: 0;
-  padding: 12px 28px;
+  padding: 12px 40px;
   border: 0;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--brand-primary-light), var(--brand-primary));
   color: #fff;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  line-height: 1;
+  line-height: 24px;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
@@ -241,7 +241,13 @@
   }
 
   .carousel-hero-split .carousel-hero-split-banner-text > * {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .carousel-hero-split .carousel-hero-split-content p {
     font-size: 18px;
+    line-height: 28px;
   }
 }
 

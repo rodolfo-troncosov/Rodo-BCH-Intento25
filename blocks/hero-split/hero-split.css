@@ -1,0 +1,214 @@
+/* hero-split: background photo, text column + optional foreground image column */
+
+/* LaLiga campaign display fonts, served cross-origin (CORS *) from assets.bancochile.cl */
+@font-face {
+  font-family: "Acumin Ultra Bold Italic";
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url("https://assets.bancochile.cl/uploads/000/115/482/a3835524-6191-43dd-bc58-c7bdfa101f5c/original/UltraBlack-Italic.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Acumin Ultra Bold Normal";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("https://assets.bancochile.cl/uploads/000/115/484/b5db5514-f9f5-4d39-a621-98eaa4e1ed8d/original/UltraBlack.otf") format("opentype");
+}
+
+.hero-split-container .hero-split-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.hero-split {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #0a1861;
+  color: #fff;
+}
+
+.hero-split .hero-split-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-split .hero-split-bg picture,
+.hero-split .hero-split-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-split .hero-split-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: var(--content-max-width, 1280px);
+  margin: 0 auto;
+  padding: 72px 31px 40px;
+  box-sizing: border-box;
+}
+
+.hero-split .hero-split-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-split .hero-split-content > :first-child {
+  margin-top: 0;
+}
+
+.hero-split h1 {
+  position: relative;
+  align-self: center;
+  margin: 0;
+  padding: 0 6px;
+  color: #fff;
+  font-family: "Acumin Ultra Bold Italic", impact, "Arial Narrow Bold", sans-serif;
+  font-size: 100px;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 100px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* thin blue brackets flanking the headline */
+.hero-split h1::before,
+.hero-split h1::after {
+  content: "";
+  position: absolute;
+  top: calc(40% - 10px);
+  width: 23px;
+  height: 43px;
+  background:
+    linear-gradient(#02f, #02f) 0 0 / 2px 100% no-repeat,
+    linear-gradient(#02f, #02f) 0 50% / 100% 2px no-repeat;
+}
+
+.hero-split h1::before {
+  left: 0;
+}
+
+.hero-split h1::after {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+/* subtitle rendered as a slanted blue band */
+.hero-split h2 {
+  position: relative;
+  z-index: 0;
+  align-self: stretch;
+  margin: 0;
+  padding: 14px 8px;
+  color: #fff;
+  font-family: "Acumin Ultra Bold Normal", impact, "Arial Narrow Bold", sans-serif;
+  font-size: 50px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 40px;
+  text-transform: uppercase;
+}
+
+.hero-split h2::before {
+  content: "";
+  position: absolute;
+  inset: 0 -14px;
+  z-index: -1;
+  background-color: #02f;
+  transform: skewX(-22deg);
+}
+
+.hero-split .hero-split-content p {
+  max-width: 531px;
+  margin: 16px 0 0;
+  color: #fff;
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.hero-split .hero-split-content p.hero-split-cta {
+  align-self: stretch;
+  margin-top: 36px;
+}
+
+.hero-split a.hero-split-button {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  padding: 16px 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 9999px;
+  background-color: #02f;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hero-split a.hero-split-button:hover,
+.hero-split a.hero-split-button:focus-visible {
+  background-color: var(--brand-primary-dark, #0038e1);
+}
+
+.hero-split .hero-split-media {
+  display: flex;
+  justify-content: center;
+  margin-inline: -16px;
+}
+
+.hero-split .hero-split-media picture,
+.hero-split .hero-split-media img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (width < 600px) {
+  .hero-split a.hero-split-button {
+    max-width: none;
+  }
+}
+
+@media (width >= 900px) {
+  .hero-split .hero-split-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 56px;
+    min-height: 508px;
+    padding: 24px 32px 0;
+  }
+
+  .hero-split .hero-split-content {
+    flex: 0 1 531px;
+    align-items: flex-start;
+  }
+
+  .hero-split h2 {
+    align-self: flex-start;
+    margin: 0 0 0 11px;
+    white-space: nowrap;
+  }
+
+  .hero-split .hero-split-media {
+    flex: 0 1 506px;
+    align-self: flex-start;
+    margin: 0;
+  }
+
+  .hero-split .hero-split-media img {
+    width: 506px;
+  }
+}

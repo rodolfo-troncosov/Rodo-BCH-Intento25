@@ -1,0 +1,115 @@
+/* accordion: native details/summary items with a round "+" toggle on the right */
+.accordion {
+  --accordion-bg: #f7f8fe;
+  --accordion-ink: #2e3a59;
+  --accordion-toggle: var(--brand-primary, #295eff);
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.accordion details.accordion-item {
+  border-radius: 24px;
+  text-align: left;
+  background-color: var(--accordion-bg);
+  color: var(--accordion-ink);
+}
+
+.accordion details.accordion-item summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 98px;
+  padding: 24px 88px 24px 24px;
+  box-sizing: border-box;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion details.accordion-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion details.accordion-item summary:focus-visible {
+  outline: 2px solid var(--accordion-toggle);
+  outline-offset: -2px;
+  border-radius: 24px;
+}
+
+/* round toggle: circle with a "+" that turns into a "-" when open */
+.accordion details.accordion-item summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  border: 1px solid var(--accordion-toggle);
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--accordion-toggle), var(--accordion-toggle)) center / 14px 1px no-repeat,
+    linear-gradient(var(--accordion-toggle), var(--accordion-toggle)) center / 1px 14px no-repeat;
+}
+
+.accordion details.accordion-item[open] summary::after {
+  background:
+    linear-gradient(var(--accordion-toggle), var(--accordion-toggle)) center / 14px 1px no-repeat;
+}
+
+.accordion details.accordion-item .accordion-item-body {
+  padding: 0 24px 24px;
+  color: var(--brand-gray, #52677b);
+  font-size: var(--body-font-size-m, 16px);
+  line-height: 25.6px;
+}
+
+.accordion details.accordion-item .accordion-item-body > :first-child {
+  margin-top: 0;
+}
+
+.accordion details.accordion-item .accordion-item-body > :last-child {
+  margin-bottom: 0;
+}
+
+.accordion details.accordion-item .accordion-item-body ul,
+.accordion details.accordion-item .accordion-item-body ol {
+  padding-left: 20px;
+}
+
+.accordion .accordion-table {
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.accordion .accordion-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--body-font-size-s, 14px);
+}
+
+.accordion .accordion-table th,
+.accordion .accordion-table td {
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  text-align: left;
+  vertical-align: top;
+}
+
+.accordion .accordion-table th,
+.accordion .accordion-table thead td {
+  background-color: #1b2a56;
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (width >= 900px) {
+  .accordion details.accordion-item summary {
+    font-size: 20px;
+  }
+}

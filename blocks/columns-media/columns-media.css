@@ -43,7 +43,7 @@
 .columns-media .columns-media-text h3 {
   color: var(--brand-gray-dark);
   font-size: 24px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.25;
 }
 
@@ -73,21 +73,28 @@
   color: var(--brand-gray-dark);
 }
 
-.columns-media .columns-media-cta a:not(.button) {
+.columns-media .columns-media-cta a:not(.button),
+.columns-media .columns-media-text a.button:any-link {
   display: inline-block;
-  padding: 8px 20px;
-  border: 2px solid #c7d6ff;
-  border-radius: 999px;
+  padding: 8px 24px;
+  border: 2px solid #a3b7f5;
+  border-radius: 9999px;
+  background-color: var(--background-color);
   color: var(--brand-primary);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.4px;
+  line-height: 24px;
   text-decoration: none;
   text-transform: uppercase;
 }
 
-.columns-media .columns-media-cta a:not(.button):hover {
+.columns-media .columns-media-cta a:not(.button):hover,
+.columns-media .columns-media-text a.button:any-link:hover,
+.columns-media .columns-media-text a.button:any-link:focus-visible {
   border-color: var(--brand-primary-light);
+  background-color: var(--background-color);
+  color: var(--brand-primary);
 }
 
 @media (width >= 1024px) {
@@ -104,6 +111,7 @@
 
   .columns-media .columns-media-text h2,
   .columns-media .columns-media-text h3 {
-    font-size: 28px;
+    font-size: 26px;
+    line-height: 32px;
   }
 }

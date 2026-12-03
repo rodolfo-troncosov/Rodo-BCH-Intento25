@@ -1,0 +1,19 @@
+{
+  "variantName": "hero-split",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Campaign hero with a background photo, a headline/subtitle/CTA column and a foreground artwork column on the right",
+    "description": "Hero: background photo, H1 'Viaja a España', H2 'a ver el mejor fútbol del mundo', paragraph 'Inscríbete y participa en el sorteo de una de las 30 experiencias dobles...', INSCRÍBETE button, right-side players image (bch-imagen-hero-laliga.webp) | Boilerplate hero is only a cover photo + text. This adds a foreground image column on the right (players art) beside the text over the background photo. No hero variant exists; carousel-hero-split is a rotating white-band slider, not a static photo hero."
+  },
+  "contentPattern": {
+    "structure": "row 1: background image (single cell); row 2: cell 1 text (H1, H2, paragraph, CTA link), cell 2 (optional) foreground image",
+    "description": "Hero: background photo, H1 'Viaja a España', H2 'a ver el mejor fútbol del mundo', paragraph 'Inscríbete y participa en el sorteo de una de las 30 experiencias dobles...', INSCRÍBETE button, right-side players image (bch-imagen-hero-laliga.webp)",
+    "sourceSelector": "main.modyo-widget > section:nth-of-type(1)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Landing-page campaign hero where a cut-out or artwork image sits beside the headline over a background photo.",
+  "reuseGuidance": "Use hero for a plain cover photo with text; use carousel-hero-split for a rotating set of slides.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas/la-liga"
+}

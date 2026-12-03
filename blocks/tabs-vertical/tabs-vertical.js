@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import decorateIconTokens from '../../scripts/icon-tokens.js';
 
 let instanceId = 0;
 
@@ -144,6 +145,7 @@ function buildPanelContent(cell) {
 const filledCells = (row) => [...row.children].filter((c) => c.textContent.trim() || c.querySelector('picture, img, span.icon'));
 
 export default function decorate(block) {
+  decorateIconTokens(block);
   instanceId += 1;
   const id = `tabs-vertical-${instanceId}`;
   let rows = [...block.querySelectorAll(':scope > div')];

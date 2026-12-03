@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import decorateIconTokens from '../../scripts/icon-tokens.js';
 
 function optimizeImages(root) {
   root.querySelectorAll('picture > img').forEach((img) => {
@@ -15,6 +16,7 @@ const isLinkOnly = (el) => {
 };
 
 export default function decorate(block) {
+  decorateIconTokens(block);
   const rows = [...block.querySelectorAll(':scope > div')];
   rows.forEach((row) => {
     row.classList.add('columns-media-row');

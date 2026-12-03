@@ -2,6 +2,59 @@
 const isDesktop = window.matchMedia('(width >= 1280px)');
 
 /**
+ * Rejoins links that Document Authoring splits around inline formatting.
+ * DA turns `<a href="x"><em>Black</em> Beneficios</a>` into
+ * `<em><a href="x">Black</a></em><a href="x"> Beneficios</a>`; this restores one link
+ * per href so badge/pill decoration works the same as with the local fragment.
+ * @param {HTMLElement} root
+ */
+function mergeSplitLinks(root) {
+  // the element that represents a link inline: the link itself, or a formatting
+  // element (em/strong) that holds nothing but that link
+  const piece = (a) => {
+    const p = a.parentElement;
+    const isWrapper = p && /^(EM|STRONG)$/.test(p.tagName)
+      && p.childNodes.length === 1 && p.firstChild === a;
+    return isWrapper ? p : a;
+  };
+  const linkOf = (node) => {
+    if (node?.nodeType !== Node.ELEMENT_NODE) return null;
+    if (node.tagName === 'A') return node;
+    if (/^(EM|STRONG)$/.test(node.tagName) && node.childNodes.length === 1
+      && node.firstElementChild?.tagName === 'A') return node.firstElementChild;
+    return null;
+  };
+  const nextNonBlank = (node) => {
+    let n = node.nextSibling;
+    while (n && n.nodeType === Node.TEXT_NODE && !n.textContent.trim()) n = n.nextSibling;
+    return n;
+  };
+  root.querySelectorAll('a[href]').forEach((a) => {
+    if (!a.isConnected) return;
+    const first = piece(a);
+    const pieces = [first];
+    let next = linkOf(nextNonBlank(first));
+    while (next && next.getAttribute('href') === a.getAttribute('href')) {
+      pieces.push(piece(next));
+      next = linkOf(nextNonBlank(piece(next)));
+    }
+    if (pieces.length < 2) return;
+    const merged = a.cloneNode(false);
+    pieces.forEach((p) => {
+      const link = p.tagName === 'A' ? p : p.firstElementChild;
+      if (p === link) merged.append(...link.childNodes);
+      else {
+        const wrap = p.cloneNode(false);
+        wrap.append(...link.childNodes);
+        merged.append(wrap);
+      }
+    });
+    first.replaceWith(merged);
+    pieces.slice(1).forEach((p) => p.remove());
+  });
+}
+
+/**
  * Fetches the nav fragment. Metadata-independent dual fetch:
  * /content/nav.plain.html (local preview) first, then /nav.plain.html (DA/EDS).
  * @returns {Promise<HTMLElement|null>} container holding the fragment sections
@@ -12,6 +65,7 @@ async function fetchNav() {
   if (!resp.ok) return null;
   const container = document.createElement('div');
   container.innerHTML = await resp.text();
+  mergeSplitLinks(container);
   // resolve relative image paths against the fragment location, not the page
   container.querySelectorAll('img[src]').forEach((img) => {
     const raw = img.getAttribute('src');

@@ -1,0 +1,22 @@
+{
+  "variantName": "cards-numbered",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Numbered step cards with a colored header band holding a large number and the title, body text and a link pinned at the bottom",
+    "description": "5 numbered step cards: number, title, text with bold runs, bottom link | Step cards with a colored header band holding a large number and title, body text and a link pinned at the bottom. cards-icon shares title/text/pinned link but has an icon instead of the numbered header band and white shadowed cards: about 60% similar. tabs-steps is a tabs component."
+  },
+  "contentPattern": {
+    "structure": "one row per step: cell 1 step number (01..); cell 2 title (H3 or bold paragraph), text paragraph(s), CTA link paragraph (last)",
+    "description": "5 numbered step cards: number, title, text with bold runs, bottom link",
+    "sourceSelector": "main.modyo-widget > section:nth-of-type(6) .grid > div"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "How-to-participate steps on dark sections.",
+  "reuseGuidance": "Use tabs-steps when steps should be switchable tabs; use cards-icon for unnumbered feature cards.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas/la-liga",
+  "sectionMetadata": {
+    "style": "dark, centered"
+  }
+}
