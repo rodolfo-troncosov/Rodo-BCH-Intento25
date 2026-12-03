@@ -1,0 +1,21 @@
+{
+  "variantName": "carousel-hero-pills",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Full-width rotating hero with photo slides, two CTAs and a thumbnail pill navigation row",
+    "description": "Full-width photo slides (4) with dark-blue overlay text left, two pill buttons (solid + outline), prev/next/pause controls, and a row of 4 thumbnail 'pills' (label + sub-label + thumbnail) under the slide acting as slide navigation; active pill is brand blue #295eff. Photo background belongs to the block, so the section is not colored."
+  },
+  "contentPattern": {
+    "structure": "cell 1: background image; cell 2: heading (H1 on the first slide), subtitle paragraph, CTA paragraphs (bold link = primary, italic link = secondary), last paragraph = pill label and sub-label separated by a line break",
+    "description": "Carousel: 4 slides, each a background image, a title (H1 on first slide), a subtitle, two CTAs, and a pill label/sub-label for the thumbnail navigation — Full-width photo hero slides with thumbnail pill navigation row; differs from the other carousels by the pill nav and full-bleed size.",
+    "occurrences": [
+      "s1-1"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Top-of-page promotional hero with 2-6 slides that each need a named pill in the navigation row.",
+  "reuseGuidance": "Use plain carousel-featured for in-content sliders; use this only when the pill navigation is needed.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas"
+}

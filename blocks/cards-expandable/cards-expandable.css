@@ -1,0 +1,336 @@
+.cards-expandable .cards-expandable-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* card: photo as background, text over it */
+.cards-expandable .cards-expandable-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 240px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #f7f8fe;
+  border-radius: 24px;
+  color: var(--brand-gray-dark);
+}
+
+.cards-expandable .cards-expandable-card.cards-expandable-link-card {
+  border-color: #e1e8f5;
+  cursor: pointer;
+}
+
+.cards-expandable .cards-expandable-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  line-height: 0;
+}
+
+.cards-expandable .cards-expandable-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cards-expandable .cards-expandable-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  transform-origin: right center;
+  transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.cards-expandable .cards-expandable-card:hover .cards-expandable-image img {
+  transform: scale(1.02);
+}
+
+/* front: lead text, + toggle or CTA */
+.cards-expandable .cards-expandable-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 58.3333%;
+  margin: auto 0;
+  padding: 24px;
+  transition: opacity 0.1s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.cards-expandable .cards-expandable-body p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.cards-expandable .cards-expandable-body p:has(strong) {
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 32px;
+}
+
+.cards-expandable .cards-expandable-body strong {
+  font-weight: 700;
+}
+
+.cards-expandable .cards-expandable-body p:has(.cards-expandable-cta) {
+  line-height: 0;
+}
+
+.cards-expandable .cards-expandable-card a.cards-expandable-cta:any-link {
+  display: inline-block;
+  box-sizing: border-box;
+  max-height: 40px;
+  padding: 6px 16px;
+  border: 2px solid #0c1fff;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: #0c1fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0.4px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition-property: color, background-color, border-color;
+  transition-duration: 0.25s;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* the whole card is the CTA's hit area */
+.cards-expandable .cards-expandable-card a.cards-expandable-cta:any-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.cards-expandable .cards-expandable-link-card:hover a.cards-expandable-cta:any-link {
+  background-color: #0c1fff;
+  color: #fff;
+}
+
+.cards-expandable .cards-expandable-toggle {
+  position: relative;
+  display: none;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #0c1fff;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: #0c1fff;
+  cursor: pointer;
+  transition-property: color, background-color, border-color;
+  transition-duration: 0.25s;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.cards-expandable .cards-expandable-toggle::before,
+.cards-expandable .cards-expandable-toggle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: currentcolor;
+  transform: translate(-50%, -50%);
+}
+
+.cards-expandable .cards-expandable-toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.cards-expandable .cards-expandable-card:hover .cards-expandable-toggle {
+  background-color: #0c1fff;
+  color: #fff;
+}
+
+/* panel: title and product links (always visible on mobile) */
+.cards-expandable .cards-expandable-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 24px 24px;
+}
+
+.cards-expandable .cards-expandable-has-panel .cards-expandable-body {
+  margin: 0;
+  padding-bottom: 12px;
+}
+
+.cards-expandable .cards-expandable-has-title .cards-expandable-body {
+  display: none;
+}
+
+.cards-expandable .cards-expandable-has-title .cards-expandable-panel {
+  margin: auto 0;
+  padding-top: 24px;
+}
+
+.cards-expandable .cards-expandable-panel .cards-expandable-panel-title {
+  margin: 0;
+  color: var(--brand-gray-dark);
+  font-family: var(--body-font-family);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+}
+
+.cards-expandable .cards-expandable-panel ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.cards-expandable .cards-expandable-panel li {
+  display: block;
+}
+
+.cards-expandable .cards-expandable-panel a:any-link {
+  display: block;
+  box-sizing: border-box;
+  max-height: 32px;
+  padding: 4px 16px;
+  border: 1px solid #011083;
+  border-radius: 9999px;
+  background-color: #e1e6f5;
+  color: #011083;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: 0.4px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition-property: color, background-color, border-color;
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.cards-expandable .cards-expandable-panel a:hover {
+  border-color: #011083;
+  background-color: #011083;
+  color: #e1e6f5;
+}
+
+/* the last link is the "see all" call to action */
+.cards-expandable .cards-expandable-panel li:last-child a:any-link {
+  border-color: #0c1fff;
+  background-color: #0c1fff;
+  color: #fff;
+}
+
+.cards-expandable .cards-expandable-panel li:last-child a:hover {
+  border-color: #0815d4;
+  background-color: #0815d4;
+}
+
+@media (width >= 768px) {
+  .cards-expandable .cards-expandable-list {
+    gap: 32px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-expandable .cards-expandable-list {
+    flex-direction: row;
+  }
+
+  .cards-expandable .cards-expandable-card {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: row;
+  }
+
+  .cards-expandable .cards-expandable-body p {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .cards-expandable .cards-expandable-body p:has(strong) {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .cards-expandable .cards-expandable-has-panel .cards-expandable-body {
+    margin: auto 0;
+    padding-bottom: 24px;
+  }
+
+  .cards-expandable .cards-expandable-toggle {
+    display: flex;
+  }
+
+  .cards-expandable .cards-expandable-has-title .cards-expandable-body {
+    display: flex;
+  }
+
+  /* panel becomes an overlay revealed on hover or with the + toggle */
+  .cards-expandable .cards-expandable-panel,
+  .cards-expandable .cards-expandable-has-title .cards-expandable-panel {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.95);
+    transition: opacity 0.1s cubic-bezier(0.2, 0, 0, 1), transform 0.1s cubic-bezier(0.2, 0, 0, 1), visibility 0.1s;
+  }
+
+  .cards-expandable .cards-expandable-has-panel:hover .cards-expandable-panel,
+  .cards-expandable .cards-expandable-has-panel.is-expanded .cards-expandable-panel {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+    transition-duration: 0.3s, 0.3s, 0s;
+  }
+
+  .cards-expandable .cards-expandable-has-panel:hover .cards-expandable-body,
+  .cards-expandable .cards-expandable-has-panel.is-expanded .cards-expandable-body {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cards-expandable .cards-expandable-panel .cards-expandable-panel-title {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+@media (width >= 1536px) {
+  .cards-expandable .cards-expandable-body p {
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  .cards-expandable .cards-expandable-body p:has(strong),
+  .cards-expandable .cards-expandable-panel .cards-expandable-panel-title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}

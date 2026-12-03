@@ -1,0 +1,206 @@
+{
+  "templates": [
+    {
+      "name": "personas",
+      "urls": [
+        "https://sitiospublicos.bancochile.cl/personas"
+      ],
+      "representativeUrl": "https://sitiospublicos.bancochile.cl/personas",
+      "description": "Banco de Chile Personas home: hero carousel, benefits, categories, campaigns, products, help and app features",
+      "blocks": [
+        {
+          "name": "carousel-hero-pills",
+          "instances": [
+            "#bch-custom-slider"
+          ]
+        },
+        {
+          "name": "carousel-featured",
+          "instances": [
+            "#beneficiosHome_slider"
+          ]
+        },
+        {
+          "name": "cards-horizontal",
+          "instances": [
+            "#beneficiosHome_campanas",
+            ".otros-beneficios > div.flex-1"
+          ]
+        },
+        {
+          "name": "cards-icon-tiles",
+          "instances": [
+            "#beneficiosHome_categorias .categorias > div.w-full"
+          ]
+        },
+        {
+          "name": "carousel-peek",
+          "instances": [
+            "#campanasHome > div.container.mx-auto"
+          ]
+        },
+        {
+          "name": "cards-promo-banner",
+          "instances": [
+            "#productos > div.flex-col > div:nth-child(1)"
+          ]
+        },
+        {
+          "name": "cards-expandable",
+          "instances": [
+            "#productos > div.flex-col > div:nth-child(2)"
+          ]
+        },
+        {
+          "name": "cards-icon",
+          "instances": [
+            "#ayudayaccesos .cards"
+          ]
+        },
+        {
+          "name": "cards-bento",
+          "instances": [
+            "#canalesdigitales > div.mx-auto"
+          ]
+        }
+      ],
+      "urlPattern": "/*",
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "Hero promotional carousel",
+          "selector": [
+            "#bch-custom-slider"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-hero-pills"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-2",
+          "name": "Featured benefits",
+          "selector": [
+            "#beneficios > div.pt-7",
+            "#beneficios"
+          ],
+          "style": "split",
+          "blocks": [
+            "carousel-featured",
+            "cards-horizontal"
+          ],
+          "defaultContent": [
+            "#beneficios > div.pt-7 > div.text-center h2"
+          ]
+        },
+        {
+          "id": "section-3",
+          "name": "Benefit categories",
+          "selector": [
+            "#beneficiosHome_categorias"
+          ],
+          "style": "split",
+          "blocks": [
+            "cards-icon-tiles"
+          ],
+          "defaultContent": [
+            ".categorias > p.uppercase",
+            "#beneficiosHome_categorias .btn_ver_categorias"
+          ]
+        },
+        {
+          "id": "section-4",
+          "name": "Other alternatives",
+          "selector": [
+            "#beneficiosHome_otrosBeneficios > div.otros-beneficios",
+            ".otros-beneficios"
+          ],
+          "style": "light-blue, split",
+          "blocks": [
+            "cards-horizontal"
+          ],
+          "defaultContent": [
+            ".otros-beneficios > p"
+          ]
+        },
+        {
+          "id": "section-5",
+          "name": "Benefits CTA",
+          "selector": [
+            "#beneficiosHome_otrosBeneficios > div.container.text-center"
+          ],
+          "style": "centered",
+          "blocks": [],
+          "defaultContent": [
+            "#beneficiosHome_otrosBeneficios > div.container.text-center a"
+          ]
+        },
+        {
+          "id": "section-6",
+          "name": "Initiatives and campaigns",
+          "selector": [
+            "#campanas"
+          ],
+          "style": "centered",
+          "blocks": [
+            "carousel-peek"
+          ],
+          "defaultContent": [
+            "#campanasHome > div.text-center h2",
+            "#campanasHome > div.text-center p"
+          ]
+        },
+        {
+          "id": "section-7",
+          "name": "Products",
+          "selector": [
+            "#productos"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-promo-banner",
+            "cards-expandable"
+          ],
+          "defaultContent": [
+            "#productos > div.mb-6 h2",
+            "#productos > div.mb-6 p"
+          ]
+        },
+        {
+          "id": "section-8",
+          "name": "Help and access",
+          "selector": [
+            "#ayudayaccesos"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-icon"
+          ],
+          "defaultContent": [
+            "#ayudayaccesos > div.mb-6 h2",
+            "#ayudayaccesos > div.mb-6 p"
+          ]
+        },
+        {
+          "id": "section-9",
+          "name": "App features",
+          "selector": [
+            "#canalesdigitales"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-bento"
+          ],
+          "defaultContent": [
+            "#canalesdigitales > div.text-center h2",
+            "#canalesdigitales > div.text-center p"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "projectType": "da"
+  }
+}

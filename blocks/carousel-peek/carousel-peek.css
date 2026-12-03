@@ -1,0 +1,338 @@
+/* mobile: one tile (85% / 65% of the viewport), neighbours peek 15px away */
+.carousel-peek {
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: var(--content-padding);
+}
+
+.carousel-peek .carousel-peek-slides {
+  position: relative;
+  max-width: calc(85vw - 30px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.carousel-peek .carousel-peek-slide {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  visibility: hidden;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  cursor: pointer;
+  transition: all 0.7s cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+.carousel-peek .carousel-peek-slide.active {
+  position: relative;
+  height: auto;
+  visibility: visible;
+}
+
+.carousel-peek .carousel-peek-slide.is-prev,
+.carousel-peek .carousel-peek-slide.is-next {
+  visibility: visible;
+}
+
+.carousel-peek .carousel-peek-slide.is-prev {
+  left: auto;
+  right: calc(100% + 15px);
+}
+
+.carousel-peek .carousel-peek-slide.is-next {
+  left: calc(100% + 15px);
+}
+
+.carousel-peek .carousel-peek-slide-image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.carousel-peek .carousel-peek-slide-image picture,
+.carousel-peek .carousel-peek-slide-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-peek .carousel-peek-slide-image img {
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+
+.carousel-peek .carousel-peek-slide-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image: linear-gradient(to top, #00215a, rgb(0 33 90 / 0%) 80%);
+}
+
+.carousel-peek .carousel-peek-slide-content {
+  position: relative;
+  z-index: 3;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 450px;
+  padding: 40px;
+}
+
+/* peeking neighbours are absolutely sized, so their content can fill them */
+.carousel-peek .carousel-peek-slide.is-prev .carousel-peek-slide-content,
+.carousel-peek .carousel-peek-slide.is-next .carousel-peek-slide-content {
+  height: 100%;
+}
+
+.carousel-peek .carousel-peek-slide-content p {
+  margin: auto 0 0;
+  color: #fff;
+  font-weight: 300;
+}
+
+.carousel-peek .carousel-peek-slide.active .carousel-peek-slide-content p {
+  font-weight: 400;
+}
+
+.carousel-peek .carousel-peek-slide-content p.carousel-peek-link {
+  display: none;
+  margin: 16px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.carousel-peek .carousel-peek-slide.active p.carousel-peek-link {
+  display: block;
+  font-weight: 700;
+}
+
+.carousel-peek .carousel-peek-link a:any-link {
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.15s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.carousel-peek .carousel-peek-link a::after {
+  content: ' ›';
+}
+
+/* whole active tile clicks through to the link */
+.carousel-peek .carousel-peek-link a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* controls: progress bars above the buttons on mobile */
+.carousel-peek .carousel-peek-controls {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  /* source: 420px track + 12px margin + 40px padding under a 450px tile */
+  padding-top: 22px;
+}
+
+.carousel-peek .carousel-peek-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.carousel-peek .carousel-peek-buttons button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid var(--brand-primary);
+  border-radius: 9999px;
+  background: none;
+  color: var(--brand-primary);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.carousel-peek .carousel-peek-pause {
+  column-gap: 8px;
+}
+
+.carousel-peek .carousel-peek-pause::before,
+.carousel-peek .carousel-peek-pause::after {
+  content: '';
+  width: 1.5px;
+  height: 14px;
+  border-radius: 9999px;
+  background: currentcolor;
+}
+
+.carousel-peek.is-paused .carousel-peek-pause::after {
+  display: none;
+}
+
+.carousel-peek.is-paused .carousel-peek-pause::before {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-style: solid;
+  border-width: 7px 0 7px 11px;
+  border-color: transparent transparent transparent currentcolor;
+  border-radius: 0;
+  background: none;
+}
+
+.carousel-peek .carousel-peek-prev::before,
+.carousel-peek .carousel-peek-next::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: solid currentcolor;
+  border-width: 0 0 1.5px 1.5px;
+  transform: translateX(2px) rotate(45deg);
+}
+
+.carousel-peek .carousel-peek-next::before {
+  transform: translateX(-2px) rotate(-135deg);
+}
+
+.carousel-peek .carousel-peek-dots {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.carousel-peek .carousel-peek-dot {
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background-color: #ced7e0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.carousel-peek .carousel-peek-dot.active {
+  background-color: #a3c1f5;
+}
+
+.carousel-peek .carousel-peek-dot span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--brand-primary);
+}
+
+/* the fill animation doubles as the 10s autoplay timer (see JS) */
+.carousel-peek .carousel-peek-dot.active span {
+  animation: carousel-peek-fill 10s linear forwards;
+}
+
+.carousel-peek.is-paused .carousel-peek-dot.active span,
+.carousel-peek:has(:focus-visible) .carousel-peek-dot.active span {
+  animation-play-state: paused;
+}
+
+@keyframes carousel-peek-fill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@media (width >= 640px) {
+  .carousel-peek .carousel-peek-slides {
+    max-width: calc(65vw - 30px);
+  }
+}
+
+/* desktop: all tiles in a row, the active one expands */
+@media (width >= 1024px) {
+  .carousel-peek {
+    overflow: visible;
+  }
+
+  .carousel-peek .carousel-peek-slides {
+    display: flex;
+    gap: 30px;
+    max-width: none;
+  }
+
+  .carousel-peek .carousel-peek-slide,
+  .carousel-peek .carousel-peek-slide.is-prev,
+  .carousel-peek .carousel-peek-slide.is-next {
+    position: relative;
+    inset: auto;
+    flex: 1 1 auto;
+    width: 0;
+    height: auto;
+    min-height: 450px;
+    visibility: visible;
+  }
+
+  .carousel-peek .carousel-peek-slide.active {
+    width: 30%;
+  }
+
+  .carousel-peek .carousel-peek-slide-image::after {
+    background-image: linear-gradient(to right, rgb(0 33 90 / 58.4%), rgb(0 33 90 / 0%));
+  }
+
+  .carousel-peek .carousel-peek-slide-content p {
+    width: 200px;
+    font-size: 20px;
+  }
+
+  .carousel-peek .carousel-peek-slide.active .carousel-peek-slide-content p {
+    width: 300px;
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 32px;
+  }
+
+  .carousel-peek .carousel-peek-slide.active p.carousel-peek-link {
+    width: auto;
+    margin-top: 24px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 24px;
+  }
+
+  .carousel-peek .carousel-peek-controls {
+    flex-direction: row;
+    padding-top: 40px;
+  }
+
+  .carousel-peek .carousel-peek-buttons {
+    gap: 16px;
+  }
+
+  .carousel-peek .carousel-peek-dot {
+    width: 64px;
+    height: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-peek .carousel-peek-slide,
+  .carousel-peek .carousel-peek-buttons button,
+  .carousel-peek .carousel-peek-link a:any-link {
+    transition: none;
+  }
+}

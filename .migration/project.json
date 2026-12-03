@@ -1,0 +1,12 @@
+{
+  "type": "da",
+  "sites": {
+    "rodo-bch-intento25": {
+      "previewOrg": "rodolfo-troncosov",
+      "previewSite": "rodo-bch-intento25",
+      "contentHostUrl": "https://content.da.live/rodolfo-troncosov/rodo-bch-intento25/",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json",
+      "botProtected": true
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variantName": "cards-icon",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "White cards with an icon on top, title, description and a link pinned to the bottom",
+    "description": "Centered H2 + subtitle; 3 white cards separated by soft shadow, each a document-style icon, blue H3, grey text, and small uppercase blue link pinned to the bottom."
+  },
+  "contentPattern": {
+    "structure": "cell 1: icon image; cell 2: H3 title, description paragraph, link paragraph (last)",
+    "description": "3 icon cards (Informe Normativo Ley 20.009, Ciberseguridad, Certificado de Liquidación), each icon + title + text + link — Icon-on-top cards with title, description and bottom-pinned link.",
+    "occurrences": [
+      "s8-2"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Help, documents and access shortcuts.",
+  "reuseGuidance": "Use cards-icon-tiles for icon + label only tiles.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas"
+}

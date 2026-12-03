@@ -1,0 +1,66 @@
+/* Banco de Chile brand tokens, extracted from https://sitiospublicos.bancochile.cl/personas */
+:root {
+  /* brand palette */
+  --brand-primary: #295eff;
+  --brand-primary-light: #5583ff;
+  --brand-primary-dark: #0038e1;
+  --brand-blue-dark: #002884;
+  --brand-navy: #002464;
+  --brand-background: #f5f9ff;
+  --brand-gray: #52677b;
+  --brand-gray-dark: #2a333d;
+  --brand-border: #d9e1ea;
+
+  /* colors */
+  --background-color: #fff;
+  --light-color: var(--brand-background);
+  --dark-color: var(--brand-blue-dark);
+  --text-color: var(--brand-gray-dark);
+  --heading-color: var(--brand-blue-dark);
+  --muted-text-color: var(--brand-gray);
+  --link-color: var(--brand-primary);
+  --link-hover-color: var(--brand-primary-light);
+
+  /* fonts */
+  --body-font-family: 'Nunito Sans', nunito-sans-fallback, sans-serif;
+  --heading-font-family: 'Nunito Sans', nunito-sans-fallback, sans-serif;
+
+  /* body sizes */
+  --body-font-size-m: 16px;
+  --body-font-size-s: 14px;
+  --body-font-size-xs: 12px;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 28px;
+  --heading-font-size-xl: 24px;
+  --heading-font-size-l: 20px;
+  --heading-font-size-m: 18px;
+  --heading-font-size-s: 16px;
+  --heading-font-size-xs: 14px;
+
+  /* spacing */
+  --content-max-width: 1280px;
+  --content-padding: 15px;
+  --section-padding: 40px;
+
+  /* nav height */
+  --nav-height: 64px;
+}
+
+@media (width >= 768px) {
+  :root {
+    --heading-font-size-xl: 28px;
+  }
+}
+
+@media (width >= 1024px) {
+  :root {
+    /* heading sizes (desktop) */
+    --heading-font-size-xxl: 32px;
+    --heading-font-size-xl: 32px;
+    --heading-font-size-l: 20px;
+    --heading-font-size-m: 18px;
+    --heading-font-size-s: 16px;
+    --heading-font-size-xs: 14px;
+  }
+}

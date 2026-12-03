@@ -1,0 +1,21 @@
+{
+  "variantName": "carousel-featured",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Rounded single-image slider for featured offers with tag, offer text, validity note and dash indicators",
+    "description": "Centered H2 (light weight with bold tail 'beneficios del Chile'). Below it, a ~60% wide rounded image carousel (3 slides, tag pill, big text, validity note, dash indicators) sits beside a ~40% column of 3 stacked horizontal benefit cards (thumbnail left, eyebrow, blue title) on #f5f9ff tiles, separated by a vertical rule."
+  },
+  "contentPattern": {
+    "structure": "cell 1: image; cell 2: tag paragraph, offer heading (H3), validity paragraph, a paragraph with the slide link (the whole slide becomes clickable)",
+    "description": "Featured benefit carousel: 3 linked slides (Sakura, Capri, Dagán), each image + tag + offer text + validity — Single rounded image slide with overlaid tag and offer text, dash indicators; sits in a split layout.",
+    "occurrences": [
+      "s2-2"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Featured benefits or offers placed in a split section next to a list of cards.",
+  "reuseGuidance": "For multi-item carousels with peeking neighbours use carousel-peek; for the page hero use carousel-hero-pills.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas"
+}

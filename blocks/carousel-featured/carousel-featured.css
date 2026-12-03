@@ -1,0 +1,281 @@
+/* carousel-featured: values from #beneficiosHome_slider computed styles */
+.carousel-featured {
+  position: relative;
+}
+
+.carousel-featured .carousel-featured-slides,
+.carousel-featured .carousel-featured-indicators {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* viewport clips the edge arrows like the source #slider (overflow: hidden) */
+.carousel-featured .carousel-featured-viewport {
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-featured .carousel-featured-slides {
+  display: flex;
+  overflow: scroll clip;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.carousel-featured .carousel-featured-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-featured .carousel-featured-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #fff;
+}
+
+/* image fills the slide; gradient sits over it */
+.carousel-featured .carousel-featured-slide-image picture {
+  position: absolute;
+  inset: 0;
+}
+
+.carousel-featured .carousel-featured-slide-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-featured .carousel-featured-slide:hover .carousel-featured-slide-image img {
+  transform: scale(1.1);
+}
+
+.carousel-featured .carousel-featured-slide-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(74.03deg, rgb(0 33 90 / 58.4%) 27%, rgb(0 33 90 / 0%) 80.74%);
+  pointer-events: none;
+}
+
+.carousel-featured .carousel-featured-slide-content {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 24px 24px 70px;
+  color: #fff;
+}
+
+/* tag pill */
+.carousel-featured .carousel-featured-tag {
+  margin: 0 0 20px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: var(--brand-primary);
+  color: #fff;
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+/* offer title */
+.carousel-featured .carousel-featured-slide-content h1,
+.carousel-featured .carousel-featured-slide-content h2,
+.carousel-featured .carousel-featured-slide-content h3,
+.carousel-featured .carousel-featured-slide-content h4,
+.carousel-featured .carousel-featured-slide-content h5,
+.carousel-featured .carousel-featured-slide-content h6 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  width: 100%;
+  margin: 0 0 8px;
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 32px;
+}
+
+/* validity note */
+.carousel-featured .carousel-featured-note {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  width: 100%;
+  margin: 0;
+  color: #fff;
+  font-size: var(--body-font-size-m);
+  font-weight: 400;
+  line-height: 24px;
+}
+
+/* the slide link is visually hidden and stretches over the whole slide */
+.carousel-featured .carousel-featured-link {
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.carousel-featured .carousel-featured-link a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 12px;
+}
+
+.carousel-featured .carousel-featured-link a:focus-visible {
+  outline: none;
+}
+
+.carousel-featured .carousel-featured-link a:focus-visible::after {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: -2px;
+}
+
+/* hover arrows: white 40px circles at the slide edges, revealed on hover */
+.carousel-featured .carousel-featured-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 9999px;
+  background-color: #fff;
+  color: var(--brand-primary);
+  cursor: pointer;
+  transform: scale(0);
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-featured .carousel-featured-arrow::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentcolor;
+  border-left: 2px solid currentcolor;
+}
+
+.carousel-featured .carousel-featured-prev {
+  left: 0;
+  margin-left: -16px;
+}
+
+.carousel-featured .carousel-featured-prev::before {
+  transform: translate(-25%, -50%) rotate(-45deg);
+}
+
+.carousel-featured .carousel-featured-next {
+  right: 0;
+  margin-right: -16px;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 5%);
+}
+
+.carousel-featured .carousel-featured-next::before {
+  transform: translate(-75%, -50%) rotate(135deg);
+}
+
+.carousel-featured .carousel-featured-viewport:hover .carousel-featured-arrow,
+.carousel-featured .carousel-featured-viewport .carousel-featured-arrow:focus-visible {
+  transform: scale(1);
+}
+
+/* dots: 20x3 bars, 8px apart; 12px slider gap + 16px controls margin above */
+.carousel-featured .carousel-featured-indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 0 16px;
+}
+
+.carousel-featured .carousel-featured-indicators li {
+  display: flex;
+}
+
+.carousel-featured .carousel-featured-indicator {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 3px;
+  margin: 0 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: #8393a3;
+  cursor: pointer;
+}
+
+/* larger hit area without changing the 3px bar */
+.carousel-featured .carousel-featured-indicator::before {
+  content: '';
+  position: absolute;
+  inset: -10px -4px;
+}
+
+.carousel-featured .carousel-featured-indicator[aria-current='true'] {
+  background-color: var(--brand-primary);
+}
+
+@media (width >= 900px) {
+  .carousel-featured .carousel-featured-slide-content {
+    padding-bottom: 50px;
+  }
+
+  .carousel-featured .carousel-featured-note {
+    width: 80%;
+  }
+}
+
+@media (width >= 1024px) {
+  .carousel-featured .carousel-featured-slide {
+    min-height: 485px;
+  }
+
+  .carousel-featured .carousel-featured-slide-content {
+    padding: 60px 60px 100px;
+  }
+
+  .carousel-featured .carousel-featured-tag {
+    font-size: var(--body-font-size-m);
+  }
+
+  .carousel-featured .carousel-featured-slide-content h1,
+  .carousel-featured .carousel-featured-slide-content h2,
+  .carousel-featured .carousel-featured-slide-content h3,
+  .carousel-featured .carousel-featured-slide-content h4,
+  .carousel-featured .carousel-featured-slide-content h5,
+  .carousel-featured .carousel-featured-slide-content h6 {
+    /* source: 2/3 of a 630px content box */
+    width: min(100%, 420px);
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  /* source: 1/2 of a 630px content box */
+  .carousel-featured .carousel-featured-note {
+    width: min(100%, 315px);
+  }
+}

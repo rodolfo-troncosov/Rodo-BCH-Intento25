@@ -1,0 +1,21 @@
+{
+  "variantName": "cards-icon-tiles",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Small bordered category tiles with an icon and a label, each linking to a category page",
+    "description": "One row: 'CATEGORÍAS' label on the left, 7 bordered icon tiles (icon + label) in the middle, underlined 'MOSTRAR MÁS' link on the right."
+  },
+  "contentPattern": {
+    "structure": "cell 1: icon image; cell 2: label link (the whole tile becomes the link)",
+    "description": "7 icon category tiles linking to category pages (Sabores, Viajes, Sustentable, Bienestar, Panoramas, Marcas, Delivery) — Small bordered tiles with only an icon and a label, 7 in one row.",
+    "occurrences": [
+      "s3-2"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Category shortcuts row (e.g. benefit categories).",
+  "reuseGuidance": "Use cards-icon when tiles need a title, description and separate link.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas"
+}

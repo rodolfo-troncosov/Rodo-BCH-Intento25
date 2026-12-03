@@ -1,0 +1,21 @@
+{
+  "variantName": "cards-bento",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Bento grid: first card tall and featured on the left, remaining cards stacked on the right with mockup images",
+    "description": "Centered H2 (bold middle words) + subtitle. Bento layout: one tall brand-blue #295eff card on the left (white title, text, app image at bottom) beside two stacked light #f5f7ff cards on the right (app icon, blue bold+light text, phone mockup right). Whole cards are links ('CONOCE MÁS' is visually hidden/sr text)."
+  },
+  "contentPattern": {
+    "structure": "cell 1: main image (screenshot/mockup); cell 2: optional app icon (picture-only paragraph), title or bold text, description, \"Conoce más\" link paragraph (the whole card becomes clickable). The first row is the featured card",
+    "description": "3 app feature cards (Widget de Beneficios, App Mi Banco, Pagos a contactos), first one featured large; each image/icon + text + link — Bento grid: first card tall/featured on the left, remaining cards stacked on the right.",
+    "occurrences": [
+      "s9-2"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "App features or digital channels with one primary feature and two secondary ones.",
+  "reuseGuidance": "Use cards-icon for uniform equal-size cards.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas"
+}

@@ -1,0 +1,21 @@
+{
+  "variantName": "cards-expandable",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Light product cards with photo right and a + toggle that reveals a list of product links",
+    "description": "Centered H2 + subtitle. Row 1: 2 wide rounded promo banners with dark-blue/purple gradient, eyebrow (letter-spaced), bold+light text, outline white button, product image bleeding right. Row 2: 3 light rounded cards with photo on the right, bold+light text, and a circular '+' toggle that reveals a list of product links (third card instead has a short text and an outline button)."
+  },
+  "contentPattern": {
+    "structure": "cell 1: photo; cell 2: text (bold lead) and a bulleted list of links (hidden behind the + toggle). A card without a list shows its text and CTA as is",
+    "description": "3 product cards (Financiamiento, Inversión, ¿Buscas otro producto?), each image + text + expandable list of links or a CTA — Light cards with photo right and a '+' toggle revealing a list of links.",
+    "occurrences": [
+      "s7-3"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Product category cards (financing, investment) that each list several product links.",
+  "reuseGuidance": "Use cards-promo-banner for single-CTA banners.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas"
+}

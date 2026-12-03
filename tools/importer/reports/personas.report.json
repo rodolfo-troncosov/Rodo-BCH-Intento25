@@ -1,0 +1,21 @@
+{
+  "status": "success",
+  "url": "https://sitiospublicos.bancochile.cl/personas",
+  "path": "personas",
+  "timestamp": "2026-12-01T20:59:30.957Z",
+  "title": "Accede a los mejores beneficios y productos con Banco de Chile",
+  "template": "personas",
+  "blocks": [
+    "carousel-hero-pills",
+    "carousel-featured",
+    "cards-horizontal",
+    "cards-horizontal",
+    "cards-icon-tiles",
+    "carousel-peek",
+    "cards-promo-banner",
+    "cards-expandable",
+    "cards-icon",
+    "cards-bento"
+  ],
+  "importScript": "0f092d51b7ba"
+}

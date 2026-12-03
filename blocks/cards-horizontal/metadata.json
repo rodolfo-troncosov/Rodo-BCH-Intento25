@@ -1,0 +1,22 @@
+{
+  "variantName": "cards-horizontal",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Compact cards with a small thumbnail left and eyebrow/title/link right",
+    "description": "Centered H2 (light weight with bold tail 'beneficios del Chile'). Below it, a ~60% wide rounded image carousel (3 slides, tag pill, big text, validity note, dash indicators) sits beside a ~40% column of 3 stacked horizontal benefit cards (thumbnail left, eyebrow, blue title) on #f5f9ff tiles, separated by a vertical rule.\nRounded (12px) light-blue #f5f9ff panel. Two-line blue lead text on the left ('Conoce diferentes' / bold 'alternativas para ti') beside 3 compact horizontal cards (square thumbnail, 2-line clamped text, small 'CONOCE MÁS >' link)."
+  },
+  "contentPattern": {
+    "structure": "cell 1: thumbnail image; cell 2: optional eyebrow paragraph, title (bold paragraph or heading), optional text, link paragraph. A card with one link is clickable as a whole. The cards stack in narrow containers and sit in a row when the block is 700px or wider",
+    "description": "3 stacked benefit cards (Travel Viajes, Black en Travel Tienda, Tarjetas VISA), each thumbnail + eyebrow + title, linked to a detail page — Horizontal cards: small thumbnail left, eyebrow + title right, stacked one per row.\n3 promo cards (iPhone 18 Pro, Tarjeta de Crédito Adicional, Seguro de viaje), image + text + 'Conoce más' link — Same horizontal thumbnail-left card pattern as s2-3 (smaller thumbnail, inline row of 3); over 80% similar, reuses cards-horizontal.",
+    "occurrences": [
+      "s2-3",
+      "s4-2"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Benefit lists beside a featured carousel, or a row of promotional alternatives beside a lead text.",
+  "reuseGuidance": "Use cards-icon for icon-on-top cards; use cards-promo-banner for wide gradient banners.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas"
+}

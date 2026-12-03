@@ -1,0 +1,106 @@
+/* mobile / tablet: 3 x 2 grid of equal tiles */
+.cards-icon-tiles {
+  padding: 16px 0;
+  overflow-x: auto;
+}
+
+.cards-icon-tiles ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cards-icon-tiles li {
+  display: flex;
+  min-width: 0;
+}
+
+/* like the source, only the first six categories fit the 3 x 2 grid below desktop */
+.cards-icon-tiles li:nth-child(n + 7) {
+  display: none;
+}
+
+.cards-icon-tiles .cards-icon-tiles-tile {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 24px;
+  border: 1px solid #f0f2f5;
+  border-radius: 8px;
+  color: var(--brand-primary);
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0, 0, 0.3, 1);
+}
+
+.cards-icon-tiles a.cards-icon-tiles-tile:hover {
+  color: var(--brand-primary);
+  text-decoration: none;
+  box-shadow: 0 4px 12px 0 rgb(42 52 61 / 10%);
+  transition-duration: 0.4s;
+}
+
+.cards-icon-tiles .cards-icon-tiles-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  line-height: 0;
+  transition: transform 0.3s cubic-bezier(0, 0, 0.3, 1);
+}
+
+.cards-icon-tiles .cards-icon-tiles-icon .icon,
+.cards-icon-tiles .cards-icon-tiles-icon img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.cards-icon-tiles .cards-icon-tiles-icon-mask {
+  background-color: currentcolor;
+  mask: var(--cards-icon-tiles-mask) center / 24px 24px no-repeat;
+}
+
+.cards-icon-tiles .cards-icon-tiles-icon-mask img {
+  opacity: 0;
+}
+
+.cards-icon-tiles a.cards-icon-tiles-tile:hover .cards-icon-tiles-icon {
+  transform: scale(1.08);
+  transition-duration: 0.4s;
+}
+
+.cards-icon-tiles .cards-icon-tiles-label {
+  font-size: var(--body-font-size-s);
+  font-weight: 400;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+/* desktop: one row of equal tiles */
+@media (width >= 1024px) {
+  .cards-icon-tiles ul {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 0;
+  }
+
+  .cards-icon-tiles li,
+  .cards-icon-tiles li:nth-child(n + 7) {
+    display: flex;
+    flex: 1 0 120px;
+  }
+
+  .cards-icon-tiles .cards-icon-tiles-tile {
+    color: var(--brand-gray);
+  }
+}

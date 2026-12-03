@@ -1,0 +1,473 @@
+/* full-bleed band: the block owns the blue background, content stays at 1280px */
+main .section > .carousel-hero-pills-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.carousel-hero-pills {
+  position: relative;
+  margin-bottom: 10px;
+  background-color: var(--brand-blue-dark);
+  background-image: url('https://assets.bancochile.cl/uploads/000/033/997/08b8503d-11b8-4a84-8410-bf936bdcae9b/original/trama_bg_1_.svg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #fff;
+}
+
+.carousel-hero-pills .carousel-hero-pills-viewport {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 15px;
+  overflow: hidden;
+}
+
+.carousel-hero-pills .carousel-hero-pills-slides,
+.carousel-hero-pills .carousel-hero-pills-pills ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carousel-hero-pills .carousel-hero-pills-slides {
+  display: grid;
+}
+
+/* slide: image on top, texts below (mobile) */
+.carousel-hero-pills .carousel-hero-pills-slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 30px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+
+.carousel-hero-pills .carousel-hero-pills-slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.carousel-hero-pills .carousel-hero-pills-slide-image {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.carousel-hero-pills .carousel-hero-pills-slide-image picture {
+  display: block;
+  width: 100%;
+}
+
+.carousel-hero-pills .carousel-hero-pills-slide-image img {
+  display: block;
+  width: 100%;
+  max-width: 790px;
+  height: auto;
+  max-height: 500px;
+  margin: auto;
+  border-radius: 16px;
+  object-fit: contain;
+}
+
+.carousel-hero-pills .carousel-hero-pills-slide-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  text-align: left;
+}
+
+.carousel-hero-pills .carousel-hero-pills-slide-content h1,
+.carousel-hero-pills .carousel-hero-pills-slide-content h2,
+.carousel-hero-pills .carousel-hero-pills-slide-content h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  color: #fff;
+}
+
+.carousel-hero-pills .carousel-hero-pills-slide-content p:not(.button-wrapper) {
+  margin: 24px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #fff;
+}
+
+.carousel-hero-pills .carousel-hero-pills-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.carousel-hero-pills .carousel-hero-pills-actions p.button-wrapper {
+  margin: 0;
+}
+
+/* CTAs: 40px pills, primary solid, secondary white outline */
+main .carousel-hero-pills a.button:any-link {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 40px;
+  padding: 6px 16px;
+  border: 2px solid var(--brand-primary);
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0.4px;
+  text-align: center;
+  text-transform: uppercase;
+  transition: all 0.25s;
+}
+
+main .carousel-hero-pills a.button.primary:any-link {
+  background-color: var(--brand-primary);
+  color: #fff;
+}
+
+main .carousel-hero-pills a.button.primary:hover,
+main .carousel-hero-pills a.button.primary:focus-visible {
+  border-color: var(--brand-primary-light);
+  background-color: var(--brand-primary-light);
+  color: #fff;
+}
+
+main .carousel-hero-pills a.button.secondary:any-link {
+  border-color: #fff;
+  background-color: transparent;
+  color: #fff;
+}
+
+main .carousel-hero-pills a.button.secondary:hover,
+main .carousel-hero-pills a.button.secondary:focus-visible {
+  border-color: #fff;
+  background-color: #fff;
+  color: var(--brand-primary);
+}
+
+/* prev / next / pause: hidden on mobile, bottom of the text column on tablet+ */
+.carousel-hero-pills .carousel-hero-pills-controls {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  bottom: 100px;
+  gap: 14px;
+  color: #a3b7f5;
+}
+
+.carousel-hero-pills .carousel-hero-pills-controls button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.carousel-hero-pills .carousel-hero-pills-prev,
+.carousel-hero-pills .carousel-hero-pills-next {
+  box-shadow: inset 0 0 0 1.75px currentcolor;
+}
+
+.carousel-hero-pills .carousel-hero-pills-prev::after,
+.carousel-hero-pills .carousel-hero-pills-next::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border: 2px solid;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 1px;
+  transform: translate(-30%, -50%) rotate(-135deg);
+}
+
+.carousel-hero-pills .carousel-hero-pills-next::after {
+  transform: translate(-70%, -50%) rotate(45deg);
+}
+
+.carousel-hero-pills .carousel-hero-pills-pause {
+  transition: color 0.3s;
+}
+
+.carousel-hero-pills .carousel-hero-pills-pause:hover {
+  color: #fff;
+}
+
+.carousel-hero-pills .carousel-hero-pills-pause::before,
+.carousel-hero-pills .carousel-hero-pills-pause::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 14px;
+  background: currentcolor;
+  transform: translateY(-50%);
+}
+
+.carousel-hero-pills .carousel-hero-pills-pause::before {
+  left: calc(50% - 5px);
+}
+
+.carousel-hero-pills .carousel-hero-pills-pause::after {
+  left: calc(50% + 2px);
+}
+
+.carousel-hero-pills.is-paused .carousel-hero-pills-pause::after {
+  display: none;
+}
+
+.carousel-hero-pills.is-paused .carousel-hero-pills-pause::before {
+  left: calc(50% - 4px);
+  width: 0;
+  height: 0;
+  background: none;
+  border-style: solid;
+  border-width: 7px 0 7px 12px;
+  border-color: transparent transparent transparent currentcolor;
+}
+
+/* pill navigation: 100px band shifted 64px down so the pills straddle the band edge */
+.carousel-hero-pills .carousel-hero-pills-pills {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  max-width: 1280px;
+  min-height: 100px;
+  margin: 0 auto;
+  padding: 0 15px;
+  overflow-x: auto;
+  transform: translateY(64px);
+}
+
+.carousel-hero-pills .carousel-hero-pills-pills ol {
+  display: flex;
+  gap: 12px;
+  margin-bottom: -30px;
+}
+
+.carousel-hero-pills .carousel-hero-pills-pills li {
+  flex: 1 1 0;
+  min-width: 235px;
+}
+
+.carousel-hero-pills .carousel-hero-pills-pill {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 68px;
+  margin: 0;
+  padding: 8px 8px 8px 20px;
+  overflow: hidden;
+  border: 1px solid #f0f2f5;
+  border-radius: 8px;
+  background-color: #fff;
+  color: var(--brand-gray-dark);
+  text-align: left;
+  cursor: pointer;
+}
+
+.carousel-hero-pills .carousel-hero-pills-pill.active {
+  border-color: var(--brand-primary);
+  background-color: var(--brand-primary);
+  box-shadow: rgb(42 52 61 / 12%) 0 0 2px 0, rgb(42 52 61 / 24%) 0 2px 4px 0;
+  color: #fff;
+}
+
+/* autoplay progress bar along the bottom of the active pill */
+.carousel-hero-pills .carousel-hero-pills-pill.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 0 3px 3px 0;
+  background-image: linear-gradient(45deg, #009cdc, #00ebd3);
+  animation: carousel-hero-pills-timer 9s ease-out infinite;
+}
+
+.carousel-hero-pills.is-paused .carousel-hero-pills-pill.active::after {
+  animation-play-state: paused;
+}
+
+@keyframes carousel-hero-pills-timer {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+.carousel-hero-pills .carousel-hero-pills-pill-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.carousel-hero-pills .carousel-hero-pills-pill-label,
+.carousel-hero-pills .carousel-hero-pills-pill-sublabel {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.carousel-hero-pills .carousel-hero-pills-pill-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.carousel-hero-pills .carousel-hero-pills-pill-sublabel {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14px;
+  color: #52667b;
+}
+
+.carousel-hero-pills .carousel-hero-pills-pill.active .carousel-hero-pills-pill-sublabel {
+  color: #fff;
+}
+
+.carousel-hero-pills .carousel-hero-pills-pill-thumb {
+  display: flex;
+  order: 1;
+  flex: 0 0 80px;
+}
+
+.carousel-hero-pills .carousel-hero-pills-pill-thumb img {
+  display: block;
+  width: 80px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+  transition: transform 0.2s;
+}
+
+.carousel-hero-pills .carousel-hero-pills-pill:hover .carousel-hero-pills-pill-thumb img {
+  transform: scale(1.02);
+}
+
+@media (width >= 640px) {
+  main .carousel-hero-pills a.button:any-link {
+    width: fit-content;
+  }
+}
+
+@media (width >= 768px) {
+  .carousel-hero-pills {
+    margin-bottom: 30px;
+    background-size: contain;
+  }
+
+  .carousel-hero-pills .carousel-hero-pills-viewport {
+    max-width: 90%;
+  }
+
+  /* texts left, image right; texts centred above the controls row */
+  .carousel-hero-pills .carousel-hero-pills-slide {
+    flex-direction: row;
+  }
+
+  .carousel-hero-pills .carousel-hero-pills-slide-content {
+    order: -1;
+    flex: 1 1 0;
+    padding-bottom: 64px;
+  }
+
+  .carousel-hero-pills .carousel-hero-pills-slide-image {
+    flex: 1 1 0;
+  }
+
+  .carousel-hero-pills .carousel-hero-pills-slide-content h1,
+  .carousel-hero-pills .carousel-hero-pills-slide-content h2,
+  .carousel-hero-pills .carousel-hero-pills-slide-content h3 {
+    font-size: 26px;
+  }
+
+  .carousel-hero-pills .carousel-hero-pills-controls {
+    display: flex;
+    left: calc(5% + 15px);
+  }
+
+  .carousel-hero-pills .carousel-hero-pills-pills {
+    padding: 0 16px;
+  }
+}
+
+@media (width >= 1024px) {
+  .carousel-hero-pills .carousel-hero-pills-viewport {
+    max-width: 1280px;
+  }
+
+  .carousel-hero-pills .carousel-hero-pills-slide {
+    gap: 40px;
+  }
+
+  .carousel-hero-pills .carousel-hero-pills-slide-content {
+    flex: 0 0 calc((100% - 40px) * 0.4);
+  }
+
+  .carousel-hero-pills .carousel-hero-pills-slide-image {
+    flex: 0 0 calc((100% - 40px) * 0.6);
+  }
+
+  .carousel-hero-pills .carousel-hero-pills-actions {
+    flex-direction: row;
+  }
+
+  .carousel-hero-pills .carousel-hero-pills-controls {
+    left: max(15px, calc((100% - 1250px) / 2));
+  }
+
+  .carousel-hero-pills .carousel-hero-pills-pills ol {
+    gap: 24px;
+  }
+}
+
+@media (width >= 1280px) {
+  .carousel-hero-pills .carousel-hero-pills-slide-content h1,
+  .carousel-hero-pills .carousel-hero-pills-slide-content h2,
+  .carousel-hero-pills .carousel-hero-pills-slide-content h3 {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .carousel-hero-pills .carousel-hero-pills-slide-content p:not(.button-wrapper) {
+    font-size: 20px;
+  }
+
+  .carousel-hero-pills .carousel-hero-pills-pills {
+    padding: 0;
+    overflow-x: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-hero-pills .carousel-hero-pills-slide {
+    transition: none;
+  }
+}

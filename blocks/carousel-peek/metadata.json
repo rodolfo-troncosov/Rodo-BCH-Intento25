@@ -1,0 +1,21 @@
+{
+  "variantName": "carousel-peek",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Multi-item carousel with the active slide centred, neighbours peeking, pause/prev/next controls and a progress bar",
+    "description": "Centered H2 + grey subtitle; then a multi-item carousel showing ~3 image tiles (center active one larger, neighbours peeking), text over a dark-blue image with 'CONOCE MÁS ›', and pause/prev/next buttons plus a progress bar below."
+  },
+  "contentPattern": {
+    "structure": "cell 1: image; cell 2: offer text paragraph(s) and a link paragraph (the whole slide becomes clickable)",
+    "description": "Campaign carousel: 3 linked slides (Hipotecario tasa fija, LALIGA, Dólares-Premio), image + text + 'Conoce más' link — Multi-item carousel: active slide centred, neighbours peeking, pause/prev/next and progress bar.",
+    "occurrences": [
+      "s6-2"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Campaigns and initiatives sliders with 3 or more image tiles.",
+  "reuseGuidance": "Use carousel-featured for one slide at a time with dash indicators.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas"
+}

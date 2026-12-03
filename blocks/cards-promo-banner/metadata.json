@@ -1,0 +1,21 @@
+{
+  "variantName": "cards-promo-banner",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Wide promotional banners, two per row, with eyebrow, lead text, outline CTA and a product image on the right",
+    "description": "Centered H2 + subtitle. Row 1: 2 wide rounded promo banners with dark-blue/purple gradient, eyebrow (letter-spaced), bold+light text, outline white button, product image bleeding right. Row 2: 3 light rounded cards with photo on the right, bold+light text, and a circular '+' toggle that reveals a list of product links (third card instead has a short text and an outline button)."
+  },
+  "contentPattern": {
+    "structure": "cell 1: product image; cell 2: eyebrow paragraph, text paragraph (bold lead), CTA link paragraph",
+    "description": "2 gradient promo banners (Linze.cl, Planes Travel del Chile), each image + eyebrow + text + CTA — Wide gradient banners, 2 per row, text left with eyebrow and outline button, product image bleeding right.",
+    "occurrences": [
+      "s7-2"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Highlighting two partner products or plans side by side.",
+  "reuseGuidance": "Use cards-expandable for product category cards with link lists.",
+  "sourceUrl": "https://sitiospublicos.bancochile.cl/personas"
+}
